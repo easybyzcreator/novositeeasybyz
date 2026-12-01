@@ -1,0 +1,8 @@
+{
+  "name": "Website Easy Byz creator",
+  "description": "Easy Byz Creator is a global software company serving small and micro businesses worldwide, with active clients in the United States, Brazil, Portugal, and Australia. We build fully customized websites, Progressive Web Apps (PWAs), digital menus, booking platforms, and self-service POS/kiosk systems (Easy Kioski) tailored to each business. Our POS solutions are also designed for high-traffic street fairs, farmers\u0027 markets, and food trucks that require fast, on-the-spot order preparation. Because every app is custom-built rather than locked into rigid third-party platforms, we help businesses minimize payment integration fees charged by traditional competitors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Easy Byz Creator",
+  "short_name": "Easy Byz",
+  "description": "Websites sob medida, PWAs, cardápios digitais, agendamento e Easy Kioski POS para micro e pequenos negócios no mundo todo.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#de8a27",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/easybyzcreator/imagens/3906a52a605b219753779f3a02d08db05c3b1164/logo%20ebc%20pwa.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/easybyzcreator/imagens/3906a52a605b219753779f3a02d08db05c3b1164/logo%20ebc%20pwa.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

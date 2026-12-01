@@ -1,0 +1,58 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { Language } from '../types';
+import { TRANSLATIONS, TranslationDictionary } from '../i18n/translations';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: TranslationDictionary;
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [language, setLanguageState] = useState<Language>(() => {
+    try {
+      const saved = localStorage.getItem('easybyz_lang');
+      if (saved === 'PT' || saved === 'ES' || saved === 'EN') {
+        return saved as Language;
+      }
+    } catch {
+      // ignore
+    }
+    return 'PT';
+  });
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    try {
+      localStorage.setItem('easybyz_lang', lang);
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'PT' ? 'pt-BR' : language.toLowerCase();
+  }, [language]);
+
+  const value: LanguageContextType = {
+    language,
+    setLanguage,
+    t: TRANSLATIONS[language] || TRANSLATIONS.PT,
+  };
+
+  return (
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = (): LanguageContextType => {
+  const context = useContext(LanguageContext);
+  if (!context) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+};

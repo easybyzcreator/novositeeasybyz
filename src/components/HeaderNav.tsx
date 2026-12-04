@@ -8,13 +8,11 @@ import { PRODUCTS_CATALOG } from '../data/mockData';
 interface HeaderNavProps {
   currentPage: PageView;
   onNavigate: (page: PageView, targetProductId?: string) => void;
-  onOpenModal?: (modalType: 'parceiro' | 'onde-encontrar') => void;
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({
   currentPage,
   onNavigate,
-  onOpenModal,
 }) => {
   const { language, setLanguage, t } = useLanguage();
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
@@ -49,28 +47,20 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     onNavigate('produtos', productId);
   };
 
-  const navLinks: { label: string; page: PageView; isModal?: boolean; modalType?: 'parceiro' | 'onde-encontrar' }[] = [
+  const navLinks: { label: string; page: PageView }[] = [
     { label: t.nav.home, page: 'home' },
     { label: t.nav.about, page: 'sobre' },
     { label: t.nav.products, page: 'produtos' },
-    { label: t.nav.partner, page: 'parceiro', isModal: true, modalType: 'parceiro' },
-    { label: t.nav.whereToFind, page: 'onde-encontrar', isModal: true, modalType: 'onde-encontrar' },
+    { label: t.nav.nossosProdutos, page: 'nossos-produtos' },
+    { label: t.nav.brandPrint, page: 'brand-print' },
+    { label: t.nav.partner, page: 'parceiro' },
+    { label: t.nav.whereToFind, page: 'onde-encontrar' },
     { label: t.nav.contact, page: 'contato' },
   ];
 
   const handleLinkClick = (link: typeof navLinks[0]) => {
     setMobileMenuOpen(false);
-    if (link.isModal && link.modalType && onOpenModal) {
-      onOpenModal(link.modalType);
-    } else if (link.page === 'contato') {
-      if (onOpenModal) {
-        onOpenModal('parceiro');
-      } else {
-        onNavigate('parceiro');
-      }
-    } else {
-      onNavigate(link.page);
-    }
+    onNavigate(link.page);
   };
 
   const languageOptions: { code: Language; tag: string; label: string; flag: string }[] = [
@@ -81,18 +71,12 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
   const currentOption = languageOptions.find((l) => l.code === language) || languageOptions[0];
 
-  const isHome = currentPage === 'home';
-
   return (
     <header
-      className={`${
-        isHome
-          ? `fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-              scrolled
-                ? 'bg-stone-950/90 backdrop-blur-md shadow-lg py-2'
-                : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent pt-3 pb-4'
-            }`
-          : 'relative z-40 bg-[#241108] border-b border-[#3d1e10] shadow-xl pt-3 pb-4'
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        scrolled
+          ? 'bg-stone-950/90 backdrop-blur-md shadow-lg py-2'
+          : 'bg-gradient-to-b from-black/80 via-black/45 to-transparent pt-3 pb-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col items-center relative">
@@ -150,7 +134,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         </div>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-9 mt-4 lg:mt-6 pb-1">
+        <nav className="hidden lg:flex items-center justify-center gap-3.5 xl:gap-6 mt-4 lg:mt-6 pb-1 max-w-full">
           {navLinks.map((link) => {
             const isActive =
               currentPage === link.page ||
@@ -160,14 +144,14 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
               return (
                 <div
                   key={link.label}
-                  className="relative group"
+                  className="relative group shrink-0"
                   onMouseEnter={handleMouseEnterProducts}
                   onMouseLeave={handleMouseLeaveProducts}
                 >
                   <button
                     id="nav-link-produtos"
                     onClick={() => handleLinkClick(link)}
-                    className={`font-brand font-black text-xs xl:text-sm tracking-wider uppercase transition-all duration-200 cursor-pointer relative py-1 drop-shadow-md flex items-center gap-1.5 whitespace-nowrap ${
+                    className={`font-brand font-black text-[11px] xl:text-[13px] tracking-wider uppercase transition-all duration-200 cursor-pointer relative py-1 drop-shadow-md flex items-center gap-1 whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'text-[#de8a27]'
                         : 'text-white hover:text-[#de8a27]'
@@ -186,7 +170,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
                   {productsDropdownOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 z-50 min-w-[270px] animate-in fade-in zoom-in-95 duration-150">
-                      <div className="bg-[#4d2517] border border-[#6b3724] shadow-2xl rounded-sm overflow-hidden py-2 text-center">
+                      <div className="bg-stone-950/90 backdrop-blur-md border border-white/15 shadow-2xl rounded-md overflow-hidden py-2 text-center">
                         {PRODUCTS_CATALOG.map((prod) => {
                           const localized = t.produtosPage.catalog[prod.id];
                           const label = localized?.badgeLabel || prod.badgeLabel;
@@ -198,7 +182,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                                 e.stopPropagation();
                                 handleProductSelect(prod.id);
                               }}
-                              className="w-full text-center py-2.5 px-4 font-brand font-black text-xs sm:text-[13px] text-white hover:text-[#fde047] hover:bg-[#633321] transition-colors cursor-pointer uppercase tracking-wider block"
+                              className="w-full text-center py-2.5 px-4 font-brand font-black text-xs sm:text-[13px] text-white hover:text-[#de8a27] hover:bg-white/10 transition-colors cursor-pointer uppercase tracking-wider block"
                             >
                               {label}
                             </button>
@@ -216,7 +200,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                 key={link.label}
                 id={`nav-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                 onClick={() => handleLinkClick(link)}
-                className={`font-brand font-black text-xs xl:text-sm tracking-wider uppercase transition-all duration-200 cursor-pointer relative py-1 drop-shadow-md whitespace-nowrap ${
+                className={`font-brand font-black text-[11px] xl:text-[13px] tracking-wider uppercase transition-all duration-200 cursor-pointer relative py-1 drop-shadow-md whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#de8a27]'
                     : 'text-white hover:text-[#de8a27]'

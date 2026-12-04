@@ -17,7 +17,7 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
   }, []);
 
   return (
-    <div className="relative min-h-screen pt-8 sm:pt-12 md:pt-14 pb-20 overflow-hidden select-none">
+    <div className="relative min-h-screen pt-52 sm:pt-56 lg:pt-64 pb-20 overflow-hidden select-none">
       
       {/* Warm blurred studio background */}
       <div
@@ -41,10 +41,6 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
             <ArrowLeft className="w-4 h-4" />
             <span>{t.nav.backToHome}</span>
           </button>
-
-          <span className="text-xs uppercase font-extrabold tracking-widest text-amber-300 drop-shadow">
-            {t.nav.ourStory}
-          </span>
         </div>
 
         {/* Two-Column Card Layout */}

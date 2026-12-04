@@ -81,7 +81,7 @@ export const ProdutosPage: React.FC<ProdutosPageProps> = ({
       />
 
       {/* TOP HERO BANNER */}
-      <div className="relative w-full py-16 sm:py-20 md:py-24 overflow-hidden bg-stone-900 mb-2">
+      <div className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[680px] flex items-center justify-center pt-52 sm:pt-56 lg:pt-64 pb-20 sm:pb-28 overflow-hidden bg-stone-900 mb-2">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -91,7 +91,7 @@ export const ProdutosPage: React.FC<ProdutosPageProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/85" />
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 text-center">
           <span className="inline-block text-[#de8a27] text-xs sm:text-sm font-black tracking-widest uppercase mb-3 sm:mb-4">
             {t.produtosPage.heroBadge || 'NOSSAS SOLUÇÕES'}
           </span>

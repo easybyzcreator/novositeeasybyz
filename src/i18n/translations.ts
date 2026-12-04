@@ -18,6 +18,8 @@ export interface TranslationDictionary {
     home: string;
     about: string;
     products: string;
+    nossosProdutos: string;
+    brandPrint: string;
     partner: string;
     whereToFind: string;
     contact: string;
@@ -149,6 +151,85 @@ export interface TranslationDictionary {
     step3: string;
     close: string;
   };
+  contatoPage: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    humanBadge: string;
+    humanHeadline: string;
+    humanSub: string;
+    channelsTitle: string;
+    instagramLabel: string;
+    instagramHandle: string;
+    facebookLabel: string;
+    facebookHandle: string;
+    whatsappLabel: string;
+    emailLabel: string;
+    linksLabel: string;
+    linksSub: string;
+    talkToAgentBtn: string;
+    scheduleMeetingBtn: string;
+    whatsappGreeting: string;
+  };
+  nossosProdutosPage: {
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    allNiches: string;
+    readMoreBtn: string;
+    idealForLabel: string;
+    highlightsLabel: string;
+    practicalExamplesLabel: string;
+    resultLabel: string;
+    acquireBtn: string;
+    whatsappBtn: string;
+    whatsappProductPrefix: string;
+    closeBtn: string;
+  };
+  reviews: {
+    eyebrow: string;
+    title: string;
+    scoreValue: string;
+    googleRatingText: string;
+    verifiedLabel: string;
+    readMore: string;
+    readLess: string;
+    moreReviewsBtn: string;
+    leaveReviewBtn: string;
+    prevAria: string;
+    nextAria: string;
+  };
+  brandPrintPage: {
+    heroTag: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    showcaseEyebrow: string;
+    showcaseTitle: string;
+    showcaseDescription: string;
+    showcasePoints: string[];
+    showcaseSlotTitle: string;
+    showcaseSlotSubtitle: string;
+    valueSectionTitle: string;
+    valueSectionSubtitle: string;
+    valueCards: {
+      title: string;
+      description: string;
+    }[];
+    projectsSectionTitle: string;
+    projectsSectionSubtitle: string;
+    projectSlotLabel: string;
+    projects: {
+      id: string;
+      title: string;
+      description: string;
+      imageUrl?: string;
+    }[];
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaPrimaryBtn: string;
+    ctaSecondaryBtn: string;
+    whatsappMessage: string;
+  };
   footer: {
     sloganTitle: string;
     sloganDesc: string;
@@ -167,6 +248,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       home: "INÍCIO",
       about: "SOBRE",
       products: "SOLUÇÕES",
+      nossosProdutos: "NOSSOS PRODUTOS",
+      brandPrint: "BRAND & PRINT",
       partner: "ORÇAMENTO",
       whereToFind: "ONDE ATENDEMOS",
       contact: "CONTATO",
@@ -469,6 +552,110 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step3: "Toque em 'Adicionar' no canto superior direito. Pronto!",
       close: "Fechar",
     },
+    contatoPage: {
+      eyebrow: "FALE CONOSCO",
+      title: "Atendimento Humanizado e Sob Medida",
+      subtitle: "Aqui você conversa com gente de verdade para entender a tecnologia ideal para a rotina do seu negócio.",
+      humanBadge: "Sem robôs nem respostas prontas",
+      humanHeadline: "Escuta próxima, clareza e tecnologia no seu ritmo",
+      humanSub: "Atendimento personalizado em Português, Inglês e Espanhol para EUA, Brasil, Portugal e Austrália.",
+      channelsTitle: "Nossos Canais Oficiais",
+      instagramLabel: "Instagram",
+      instagramHandle: "@apps.easybyzcreator",
+      facebookLabel: "Facebook",
+      facebookHandle: "/apps.easybyzcreator",
+      whatsappLabel: "WhatsApp Direto",
+      emailLabel: "E-mail",
+      linksLabel: "Portal & Links",
+      linksSub: "links-easybyzcreator.vercel.app",
+      talkToAgentBtn: "Quero falar com um atendente",
+      scheduleMeetingBtn: "Quero agendar uma reunião",
+      whatsappGreeting: "Oi Pati! Estava navegando na página de Contato da Easy Byz Creator e gostaria de falar com um atendente sobre soluções para o meu negócio.",
+    },
+    nossosProdutosPage: {
+      heroBadge: "NOSSOS PRODUTOS",
+      heroTitle: "Ferramentas Por Nicho",
+      heroSubtitle: "Conheça cada produto da Easy Byz Creator desenvolvido para simplificar a rotina do seu segmento.",
+      allNiches: "Todos",
+      readMoreBtn: "Ler mais informações",
+      idealForLabel: "Indicado para:",
+      highlightsLabel: "O que resolve na prática:",
+      practicalExamplesLabel: "Exemplos reais de possibilidades práticas",
+      resultLabel: "Resultado:",
+      acquireBtn: "Quero adquirir",
+      whatsappBtn: "Tirar dúvidas no WhatsApp",
+      whatsappProductPrefix: "Oi Pati! Estava vendo os produtos no site da Easy Byz Creator e quero saber mais sobre o",
+      closeBtn: "Fechar",
+    },
+    reviews: {
+      eyebrow: "O que nossos clientes dizem",
+      title: "Quem já transformou seu negócio com a Easy Byz Creator",
+      scoreValue: "5,0",
+      googleRatingText: "Avaliação máxima no Google",
+      verifiedLabel: "Avaliação verificada no Google",
+      readMore: "Ler mais",
+      readLess: "Ler menos",
+      moreReviewsBtn: "Veja mais avaliações no Google",
+      leaveReviewBtn: "Faça sua avaliação também ★",
+      prevAria: "Avaliações anteriores",
+      nextAria: "Próximas avaliações",
+    },
+    brandPrintPage: {
+      heroTag: "PARCERIA OFICIAL · EASY BYZ CREATOR + GEEPRINT",
+      heroTitle: "Do Digital ao Físico: Tecnologia e Presença de Marca em Sintonia",
+      heroSubtitle: "Unimos nossos aplicativos, websites e o totem Easy Kioski à excelência em impressão, sinalização e gestão de marca da Geeprint (geeprint.com) para entregar uma experiência completa aos nossos clientes.",
+      showcaseEyebrow: "Experiência Integrada",
+      showcaseTitle: "Sua marca consistente na tela do sistema e em cada ponto de contato físico",
+      showcaseDescription: "Da personalização visual do aplicativo e do totem Easy Kioski até placas, displays de balcão, embalagens e impressos de alto padrão produzidos com rigor técnico pela Geeprint.",
+      showcasePoints: [
+        "Identidade visual unificada entre aplicativo, totem e balcão",
+        "Acabamento gráfico profissional com revisão técnica de arquivos",
+        "Sinalização estratégica com QR Codes para pedidos e agendamentos",
+      ],
+      showcaseSlotTitle: "Espaço preparado para foto principal",
+      showcaseSlotSubtitle: "Totem Easy Kioski personalizado & ambientação comercial",
+      valueSectionTitle: "O que a Geeprint agrega ao seu negócio",
+      valueSectionSubtitle: "Impressão, sinalização e direção de marca alinhadas aos sistemas digitais da Easy Byz Creator.",
+      valueCards: [
+        {
+          title: "Easy Kioski & Sinalização de PDV",
+          description: "Personalização física de totens de autoatendimento, displays de balcão, banners e adesivos com QR Code para guiar seus clientes no ponto de venda.",
+        },
+        {
+          title: "Rebranding & Consistência Visual",
+          description: "Revisão de identidade visual, papelaria corporativa, direção de arte e auditoria técnica de arquivos (prepress) com controle rigoroso de cores e acabamentos.",
+        },
+        {
+          title: "Embalagens, Impressos & Merchandising",
+          description: "Caixas personalizadas, rótulos, cartões, folhetos, quadros em madeira, acrílico ou metal e itens promocionais que fortalecem sua marca no dia a dia.",
+        },
+      ],
+      projectsSectionTitle: "Projetos & Aplicações",
+      projectsSectionSubtitle: "Exemplos práticos de como tecnologia e impressão caminham juntas na operação do seu negócio.",
+      projectSlotLabel: "Espaço reservado para fotografia do projeto",
+      projects: [
+        {
+          id: "totens-pdv",
+          title: "Totens & Displays PDV",
+          description: "Integração visual entre o sistema Easy Kioski e a sinalização física do ambiente.",
+        },
+        {
+          id: "embalagens-papelaria",
+          title: "Embalagens & Papelaria Premium",
+          description: "Soluções gráficas sob medida para gastronomia, varejo e prestadores de serviço.",
+        },
+        {
+          id: "ambientacao-marca",
+          title: "Ambientação & Identidade de Marca",
+          description: "Impressões de alto padrão, quadros decorativos e materiais de apoio comercial.",
+        },
+      ],
+      ctaTitle: "Pronto para elevar sua marca no digital e no físico?",
+      ctaSubtitle: "Converse com nossa equipe sobre um projeto integrado unindo software Easy Byz Creator e produção gráfica Geeprint.",
+      ctaPrimaryBtn: "Falar sobre Projeto Integrado",
+      ctaSecondaryBtn: "Visitar site da Geeprint",
+      whatsappMessage: "Oi Pati! Estava vendo a página Brand & Print no site da Easy Byz Creator e tenho interesse em um projeto integrado da parceria Easy Byz + Geeprint.",
+    },
     footer: {
       sloganTitle: "Software Sob Medida para Pequenos Negócios",
       sloganDesc: "Websites, PWAs, cardápios digitais, agendamento e Easy Kioski POS com as menores taxas de integração.",
@@ -486,6 +673,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       home: "HOME",
       about: "ABOUT",
       products: "SOLUTIONS",
+      nossosProdutos: "OUR PRODUCTS",
+      brandPrint: "BRAND & PRINT",
       partner: "GET A QUOTE",
       whereToFind: "GLOBAL REACH",
       contact: "CONTACT",
@@ -788,6 +977,110 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step3: "Tap 'Add' in the top right corner. Done!",
       close: "Close",
     },
+    contatoPage: {
+      eyebrow: "GET IN TOUCH",
+      title: "Human, Personalized Support",
+      subtitle: "Talk directly with real specialists to map out the right software for your daily operation.",
+      humanBadge: "Zero bots, real human care",
+      humanHeadline: "Attentive listening, clarity, and software at your pace",
+      humanSub: "Personalized support in English, Portuguese, and Spanish across the US, Brazil, Portugal, and Australia.",
+      channelsTitle: "Our Official Channels",
+      instagramLabel: "Instagram",
+      instagramHandle: "@apps.easybyzcreator",
+      facebookLabel: "Facebook",
+      facebookHandle: "/apps.easybyzcreator",
+      whatsappLabel: "Direct WhatsApp",
+      emailLabel: "Email",
+      linksLabel: "Hub & Links",
+      linksSub: "links-easybyzcreator.vercel.app",
+      talkToAgentBtn: "Talk to a specialist",
+      scheduleMeetingBtn: "Schedule a meeting",
+      whatsappGreeting: "Hi Pati! I was browsing the Easy Byz Creator Contact page and would like to speak with someone about custom solutions for my business.",
+    },
+    nossosProdutosPage: {
+      heroBadge: "OUR PRODUCTS",
+      heroTitle: "Tools Built by Niche",
+      heroSubtitle: "Explore every Easy Byz Creator product crafted to streamline workflows in your exact industry.",
+      allNiches: "All",
+      readMoreBtn: "Read more details",
+      idealForLabel: "Built for:",
+      highlightsLabel: "How it helps daily:",
+      practicalExamplesLabel: "Real-world practical possibilities",
+      resultLabel: "Result:",
+      acquireBtn: "I want this solution",
+      whatsappBtn: "Ask on WhatsApp",
+      whatsappProductPrefix: "Hi Pati! I was browsing Easy Byz Creator's product catalog and would like to learn more about",
+      closeBtn: "Close",
+    },
+    reviews: {
+      eyebrow: "What our clients say",
+      title: "Who has already transformed their business with Easy Byz Creator",
+      scoreValue: "5.0",
+      googleRatingText: "Top rated on Google",
+      verifiedLabel: "Verified Google Review",
+      readMore: "Read more",
+      readLess: "Read less",
+      moreReviewsBtn: "See more reviews on Google",
+      leaveReviewBtn: "Leave your review too ★",
+      prevAria: "Previous reviews",
+      nextAria: "Next reviews",
+    },
+    brandPrintPage: {
+      heroTag: "OFFICIAL PARTNERSHIP · EASY BYZ CREATOR + GEEPRINT",
+      heroTitle: "From Digital to Physical: Technology and Brand Presence in Sync",
+      heroSubtitle: "We pair our custom apps, websites, and Easy Kioski POS with Geeprint’s (geeprint.com) excellence in printing, signage, and brand management to deliver a cohesive customer experience.",
+      showcaseEyebrow: "Integrated Experience",
+      showcaseTitle: "A consistent brand identity across every screen and physical touchpoint",
+      showcaseDescription: "From app and Easy Kioski screen styling to high-precision signage, counter displays, packaging, and print collateral produced with technical prepress accuracy by Geeprint.",
+      showcasePoints: [
+        "Unified visual identity across mobile app, kiosk terminal, and storefront",
+        "Commercial-grade printing backed by prepress file & color auditing",
+        "QR Code counter displays guiding customers directly to orders & booking",
+      ],
+      showcaseSlotTitle: "Featured Visual Showcase Slot",
+      showcaseSlotSubtitle: "Custom Easy Kioski terminal & branded commercial space",
+      valueSectionTitle: "What Geeprint adds to your business",
+      valueSectionSubtitle: "Print craftsmanship, commercial signage, and brand consistency built around Easy Byz Creator software.",
+      valueCards: [
+        {
+          title: "Easy Kioski & POS Signage",
+          description: "Physical customization for self-service kiosk stands, counter displays, banners, and QR code decals that guide customers smoothly at point of sale.",
+        },
+        {
+          title: "Rebranding & Visual Consistency",
+          description: "Visual identity refreshes, corporate stationery, art direction, and technical file auditing (prepress) with strict color and finish control.",
+        },
+        {
+          title: "Packaging, Print & Merchandising",
+          description: "Custom boxes, product labels, business cards, flyers, wood/acrylic/metal wall signs, and branded promo items that elevate daily brand recall.",
+        },
+      ],
+      projectsSectionTitle: "Projects & Applications",
+      projectsSectionSubtitle: "Practical ways digital systems and tactile print materials reinforce each other across your customer journey.",
+      projectSlotLabel: "Prepared image space for real project photography",
+      projects: [
+        {
+          id: "totens-pdv",
+          title: "Kiosks & POS Displays",
+          description: "Seamless visual integration between the Easy Kioski system and physical storefront signage.",
+        },
+        {
+          id: "embalagens-papelaria",
+          title: "Premium Packaging & Stationery",
+          description: "Bespoke print packaging and branded stationery for food, retail, and service businesses.",
+        },
+        {
+          id: "ambientacao-marca",
+          title: "Space Styling & Brand Identity",
+          description: "High-precision wall prints, architectural plaques, and polished commercial display materials.",
+        },
+      ],
+      ctaTitle: "Ready to elevate your brand digitally and physically?",
+      ctaSubtitle: "Talk with our team about an integrated project combining Easy Byz Creator software with Geeprint production.",
+      ctaPrimaryBtn: "Discuss an Integrated Project",
+      ctaSecondaryBtn: "Visit Geeprint Website",
+      whatsappMessage: "Hi Pati! I was browsing the Brand & Print page on the Easy Byz Creator website and I'm interested in an integrated Easy Byz + Geeprint project.",
+    },
     footer: {
       sloganTitle: "Custom Software for Small Businesses",
       sloganDesc: "Websites, PWAs, digital menus, booking platforms, and Easy Kioski POS with minimized payment fees.",
@@ -805,6 +1098,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       home: "INICIO",
       about: "NOSOTROS",
       products: "SOLUCIONES",
+      nossosProdutos: "NUESTROS PRODUCTOS",
+      brandPrint: "BRAND & PRINT",
       partner: "PRESUPUESTO",
       whereToFind: "ALCANCE GLOBAL",
       contact: "CONTACTO",
@@ -1106,6 +1401,110 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step2: "Desplázate y selecciona 'Agregar a Inicio'",
       step3: "Toca 'Agregar' en la esquina superior derecha. ¡Listo!",
       close: "Cerrar",
+    },
+    contatoPage: {
+      eyebrow: "CONTÁCTANOS",
+      title: "Atención Humana y Personalizada",
+      subtitle: "Conversa con personas reales para definir juntos la tecnología ideal para el día a día de tu negocio.",
+      humanBadge: "Sin robots ni respuestas genéricas",
+      humanHeadline: "Escucha cercana, claridad y software a tu medida",
+      humanSub: "Atención personalizada en Español, Portugués e Inglés para EE.UU., Brasil, Portugal y Australia.",
+      channelsTitle: "Nuestros Canales Oficiales",
+      instagramLabel: "Instagram",
+      instagramHandle: "@apps.easybyzcreator",
+      facebookLabel: "Facebook",
+      facebookHandle: "/apps.easybyzcreator",
+      whatsappLabel: "WhatsApp Directo",
+      emailLabel: "Correo Electrónico",
+      linksLabel: "Portal y Enlaces",
+      linksSub: "links-easybyzcreator.vercel.app",
+      talkToAgentBtn: "Quiero hablar con un asesor",
+      scheduleMeetingBtn: "Quiero agendar una reunión",
+      whatsappGreeting: "¡Hola Pati! Estaba navegando en la página de Contacto de Easy Byz Creator y me gustaría hablar con un asesor sobre soluciones para mi negocio.",
+    },
+    nossosProdutosPage: {
+      heroBadge: "NUESTROS PRODUCTOS",
+      heroTitle: "Herramientas por Nicho",
+      heroSubtitle: "Conoce cada producto de Easy Byz Creator diseñado para simplificar la operación de tu sector.",
+      allNiches: "Todos",
+      readMoreBtn: "Leer más información",
+      idealForLabel: "Ideal para:",
+      highlightsLabel: "Qué resuelve en la práctica:",
+      practicalExamplesLabel: "Ejemplos reales de posibilidades prácticas",
+      resultLabel: "Resultado:",
+      acquireBtn: "Quiero adquirir",
+      whatsappBtn: "Consultar por WhatsApp",
+      whatsappProductPrefix: "¡Hola Pati! Estaba viendo los productos en el sitio web de Easy Byz Creator y quiero saber más sobre",
+      closeBtn: "Cerrar",
+    },
+    reviews: {
+      eyebrow: "Lo que dicen nuestros clientes",
+      title: "Quienes ya transformaron su negocio con Easy Byz Creator",
+      scoreValue: "5,0",
+      googleRatingText: "Calificación máxima en Google",
+      verifiedLabel: "Reseña verificada en Google",
+      readMore: "Leer más",
+      readLess: "Leer menos",
+      moreReviewsBtn: "Ver más reseñas en Google",
+      leaveReviewBtn: "Deja tu reseña también ★",
+      prevAria: "Reseñas anteriores",
+      nextAria: "Siguientes reseñas",
+    },
+    brandPrintPage: {
+      heroTag: "ALIANZA OFICIAL · EASY BYZ CREATOR + GEEPRINT",
+      heroTitle: "De lo Digital a lo Físico: Tecnología y Presencia de Marca en Sintonía",
+      heroSubtitle: "Unimos nuestras aplicaciones, sitios web y el tótem Easy Kioski con la excelencia en impresión, señalética y gestión de marca de Geeprint (geeprint.com) para ofrecer una experiencia integral.",
+      showcaseEyebrow: "Experiencia Integrada",
+      showcaseTitle: "Tu marca coherente en cada pantalla y en cada punto de contacto físico",
+      showcaseDescription: "Desde la estética de tu app y tótem Easy Kioski hasta cartelería, displays de mostrador, packaging e impresos de alta precisión producidos por Geeprint.",
+      showcasePoints: [
+        "Identidad visual unificada entre app, tótem y espacio comercial",
+        "Calidad gráfica profesional con auditoría técnica de archivos y color",
+        "Displays con códigos QR para guiar pedidos y reservas en segundos",
+      ],
+      showcaseSlotTitle: "Espacio preparado para foto principal",
+      showcaseSlotSubtitle: "Tótem Easy Kioski personalizado y ambientación comercial",
+      valueSectionTitle: "Qué aporta Geeprint a tu negocio",
+      valueSectionSubtitle: "Impresión, señalética comercial y consistencia de marca alineadas con los sistemas de Easy Byz Creator.",
+      valueCards: [
+        {
+          title: "Easy Kioski y Señalética PDV",
+          description: "Personalización física para tótems de autoservicio, displays de mostrador, banners y adhesivos con QR Code para guiar a tus clientes.",
+        },
+        {
+          title: "Rebranding y Consistencia Visual",
+          description: "Renovación de identidad visual, papelería corporativa, dirección de arte y auditoría técnica de archivos (prepress) con rigor cromático.",
+        },
+        {
+          title: "Packaging, Impresos y Merchandising",
+          description: "Cajas personalizadas, etiquetas, tarjetas, folletos, cuadros en madera, acrílico o metal y artículos promocionales que refuerzan tu marca.",
+        },
+      ],
+      projectsSectionTitle: "Proyectos y Aplicaciones",
+      projectsSectionSubtitle: "Formas reales en las que tecnología e impresión trabajan juntas en la operación diaria de tu empresa.",
+      projectSlotLabel: "Espacio reservado para fotografía real del proyecto",
+      projects: [
+        {
+          id: "totens-pdv",
+          title: "Tótems y Displays PDV",
+          description: "Integración visual entre el sistema Easy Kioski y la señalética física de tu local.",
+        },
+        {
+          id: "embalagens-papelaria",
+          title: "Packaging y Papelería Premium",
+          description: "Soluciones gráficas a medida para gastronomía, comercios minoristas y servicios.",
+        },
+        {
+          id: "ambientacao-marca",
+          title: "Ambientación e Identidad de Marca",
+          description: "Impresiones de alta gama, cuadros decorativos y materiales de apoyo comercial.",
+        },
+      ],
+      ctaTitle: "¿Listo para elevar tu marca en lo digital y en lo físico?",
+      ctaSubtitle: "Conversa con nuestro equipo sobre un proyecto integrado que una el software Easy Byz Creator y la gráfica de Geeprint.",
+      ctaPrimaryBtn: "Hablar sobre Proyecto Integrado",
+      ctaSecondaryBtn: "Visitar sitio de Geeprint",
+      whatsappMessage: "¡Hola Pati! Estaba viendo la página Brand & Print en el sitio web de Easy Byz Creator y me interesa un proyecto integrado de la alianza Easy Byz + Geeprint.",
     },
     footer: {
       sloganTitle: "Software a Medida para Pequeños Negocios",

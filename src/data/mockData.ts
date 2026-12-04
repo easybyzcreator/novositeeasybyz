@@ -5,6 +5,14 @@ import heroStreetFairPosImg from '../assets/images/hero_street_fair_pos_17960771
 import heroGlobalBusinessImg from '../assets/images/hero_global_business_1796077188476.jpg';
 import cardDigitalMenuImg from '../assets/images/card_digital_menu_1796077188961.jpg';
 import cardKioskTerminalImg from '../assets/images/card_kiosk_terminal_1796077189505.jpg';
+import contactHumanServiceImg from '../assets/images/contact_human_service_1796419269859.jpg';
+import productBeautyStudioImg from '../assets/images/product_beauty_studio_1796419270150.jpg';
+import productTravelHospitalityImg from '../assets/images/product_travel_hospitality_1796419270420.jpg';
+import productNeuroCareImg from '../assets/images/product_neuro_care_1796419271627.jpg';
+import productThriftRetailImg from '../assets/images/product_thrift_retail_1796419271219.jpg';
+import productEasyFlowImg from '../assets/images/product_easy_flow_1796419271381.jpg';
+import heroNossosProdutosAppsImg from '../assets/images/hero_nossos_produtos_apps_1796422113068.jpg';
+import heroBrandPrintStudioImg from '../assets/images/hero_brand_print_studio_1796425020923.jpg';
 import easyByzBulbWhite from '../assets/images/easybyz_bulb_white.png';
 import easyByzBulbAmber from '../assets/images/easybyz_bulb_amber.png';
 
@@ -13,8 +21,16 @@ export const BRAND_MEDIA = {
   heroEasyKioski: heroEasyKioskiImg,
   heroStreetFairPos: heroStreetFairPosImg,
   heroGlobalBusiness: heroGlobalBusinessImg,
+  heroNossosProdutosApps: heroNossosProdutosAppsImg,
+  heroBrandPrint: heroBrandPrintStudioImg,
   cardDigitalMenu: cardDigitalMenuImg,
   cardKioskTerminal: cardKioskTerminalImg,
+  contactHumanService: contactHumanServiceImg,
+  productBeautyStudio: productBeautyStudioImg,
+  productTravelHospitality: productTravelHospitalityImg,
+  productNeuroCare: productNeuroCareImg,
+  productThriftRetail: productThriftRetailImg,
+  productEasyFlow: productEasyFlowImg,
   bulbWhite: easyByzBulbWhite,
   bulbAmber: easyByzBulbAmber,
 };
@@ -31,6 +47,7 @@ export const BRAND_INFO = {
   city: "Estados Unidos · Brasil · Portugal · Austrália",
   distributedBy: "Easy Byz Creator",
   website: "https://links-easybyzcreator.vercel.app/",
+  geeprintUrl: "https://www.geeprint.com",
   phone: "+1 803 888 9018",
   whatsapp: "https://wa.me/18038889018",
   instagram: "https://www.instagram.com/apps.easybyzcreator/",

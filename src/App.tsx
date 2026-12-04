@@ -13,14 +13,19 @@ import { ProdutosPreviewSection } from './components/ProdutosPreviewSection';
 import { ProdutosPage } from './components/ProdutosPage';
 import { DiferenciaisSection } from './components/DiferenciaisSection';
 import { GaleriaSection } from './components/GaleriaSection';
+import { AvaliacoesSection } from './components/AvaliacoesSection';
 import { Footer } from './components/Footer';
-import { InfoModals } from './components/InfoModals';
+import { OrcamentoPage } from './components/OrcamentoPage';
+import { OndeAtendemosPage } from './components/OndeAtendemosPage';
+import { NossosProdutosPage } from './components/NossosProdutosPage';
+import { BrandPrintPage } from './components/BrandPrintPage';
+import { ContatoPage } from './components/ContatoPage';
 import { AdminQrCodePage } from './components/AdminQrCodePage';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageView>('home');
-  const [activeModal, setActiveModal] = useState<'parceiro' | 'onde-encontrar' | null>(null);
   const [targetProductId, setTargetProductId] = useState<string | null>(null);
+  const [preselectedQuoteContext, setPreselectedQuoteContext] = useState<string | null>(null);
 
   // Detect and handle hidden #/admin route via hash
   useEffect(() => {
@@ -39,24 +44,25 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const handleNavigate = (page: PageView, targetProductId?: string) => {
+  const handleNavigate = (page: PageView, contextOrProductId?: string) => {
     if (page !== 'admin' && window.location.hash.includes('admin')) {
-      // Clean URL hash when navigating away from admin
       window.history.replaceState(null, '', window.location.pathname);
     }
-    if (page === 'parceiro' || page === 'onde-encontrar') {
-      setActiveModal(page);
+
+    if (page === 'parceiro') {
+      setPreselectedQuoteContext(contextOrProductId || null);
+      setCurrentPage('parceiro');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (page === 'contato') {
-      setActiveModal('parceiro');
-      return;
-    }
+
+    setPreselectedQuoteContext(null);
     setCurrentPage(page);
-    if (page === 'produtos' && targetProductId) {
-      setTargetProductId(targetProductId);
+
+    if (page === 'produtos' && contextOrProductId) {
+      setTargetProductId(contextOrProductId);
       setTimeout(() => {
-        document.getElementById(`produto-${targetProductId}`)?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById(`produto-${contextOrProductId}`)?.scrollIntoView({ behavior: 'smooth' });
       }, 150);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -81,7 +87,6 @@ export default function App() {
       <HeaderNav
         currentPage={currentPage}
         onNavigate={handleNavigate}
-        onOpenModal={(modal) => setActiveModal(modal)}
       />
 
       {/* Main Content Router */}
@@ -91,42 +96,58 @@ export default function App() {
             {/* Header Slides 1-4 with auto-play and vertical side dots */}
             <HeroCarousel onNavigate={handleNavigate} />
 
-            {/* Image 5: Sobre preview with basket & "CONTINUAR LENDO" */}
+            {/* Image 5: Sobre preview */}
             <SobrePreviewSection onNavigate={handleNavigate} />
 
-            {/* Image 7: Produtos preview with arc fan & "VER TODOS OS PRODUTOS" */}
+            {/* Image 7: Soluções preview */}
             <ProdutosPreviewSection onNavigate={handleNavigate} />
 
-            {/* Image 9: Diferenciais (Fácil de preparar, Sem aromatizantes, E irresistível!) */}
+            {/* Image 9: Diferenciais */}
             <DiferenciaisSection />
 
             {/* Galeria de Fotos */}
             <GaleriaSection />
+
+            {/* Avaliações de Clientes no Google */}
+            <AvaliacoesSection />
           </>
         )}
 
         {currentPage === 'sobre' && (
-          /* Image 6: Dedicated Sobre page with "DESDE 2019" */
           <SobrePage onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'produtos' && (
-          /* Dedicated Produtos page with all items listed separately (Imagem 1 & 3) */
           <ProdutosPage onNavigate={handleNavigate} targetProductId={targetProductId} />
         )}
-      </main>
 
-      {/* Modals for Seja um Parceiro, Seja um Franqueado, Onde Encontrar */}
-      <InfoModals
-        activeModal={activeModal}
-        onClose={() => setActiveModal(null)}
-        onSwitchModal={(modal) => setActiveModal(modal)}
-      />
+        {currentPage === 'nossos-produtos' && (
+          <NossosProdutosPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'brand-print' && (
+          <BrandPrintPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'parceiro' && (
+          <OrcamentoPage
+            onNavigate={handleNavigate}
+            preselectedContext={preselectedQuoteContext}
+          />
+        )}
+
+        {currentPage === 'onde-encontrar' && (
+          <OndeAtendemosPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'contato' && (
+          <ContatoPage onNavigate={handleNavigate} />
+        )}
+      </main>
 
       {/* Footer */}
       <Footer
         onNavigate={handleNavigate}
-        onOpenModal={(modal) => setActiveModal(modal)}
       />
 
     </div>

@@ -1,4 +1,4 @@
-export type PageView = 'home' | 'sobre' | 'produtos' | 'parceiro' | 'onde-encontrar' | 'contato' | 'admin';
+export type PageView = 'home' | 'sobre' | 'produtos' | 'nossos-produtos' | 'brand-print' | 'parceiro' | 'onde-encontrar' | 'contato' | 'admin';
 
 export type Language = 'PT' | 'EN' | 'ES';
 

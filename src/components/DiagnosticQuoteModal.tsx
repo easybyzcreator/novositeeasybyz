@@ -13,14 +13,26 @@ import {
   Layers,
   CheckCircle2,
   AlertCircle,
+  MonitorSmartphone,
+  Tablet,
+  Laptop,
+  HelpCircle,
+  Clock,
+  CreditCard,
+  XCircle,
 } from 'lucide-react';
 import { Language } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { saveLead } from '../utils/leadsStore';
+import { BRAND_INFO } from '../data/mockData';
+import { DIAGNOSTIC_POS_AND_CLOSING } from '../data/diagnosticPosStep';
 import { EasyByzLightbulbIcon } from './common/Doodles';
 
 interface DiagnosticQuoteModalProps {
   onClose: () => void;
+  mode?: 'modal' | 'page';
+  closeButtonLabel?: string;
+  preselectedContext?: string | null;
 }
 
 type SegmentId = '1' | '2' | '3' | '4' | '5' | '6';
@@ -924,12 +936,30 @@ const SEGMENT_ICONS: Record<SegmentId, React.ComponentType<{ className?: string 
   '6': Layers,
 };
 
-export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onClose }) => {
+export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({
+  onClose,
+  mode = 'modal',
+  closeButtonLabel,
+  preselectedContext,
+}) => {
   const { language } = useLanguage();
   const copy = DIAGNOSTIC_COPY[language] || DIAGNOSTIC_COPY.PT;
+  const posCopy = DIAGNOSTIC_POS_AND_CLOSING[language] || DIAGNOSTIC_POS_AND_CLOSING.PT;
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const parsedContext = React.useMemo(() => {
+    if (!preselectedContext) return { segId: null as SegmentId | null, productName: '' };
+    const [rawSeg, ...rest] = preselectedContext.split('::');
+    const validSeg = (['1', '2', '3', '4', '5', '6'] as SegmentId[]).includes(rawSeg as SegmentId)
+      ? (rawSeg as SegmentId)
+      : null;
+    return {
+      segId: validSeg,
+      productName: rest.join('::').trim(),
+    };
+  }, [preselectedContext]);
+
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [submitted, setSubmitted] = useState<boolean>(false);
 
@@ -943,17 +973,44 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
   const [marketStage, setMarketStage] = useState('');
 
   // Step 2 state
-  const [segmentId, setSegmentId] = useState<SegmentId | null>(null);
+  const [segmentId, setSegmentId] = useState<SegmentId | null>(parsedContext.segId);
 
   // Step 3 state
   const [singleAnswers, setSingleAnswers] = useState<Record<string, string>>({});
   const [multiAnswers, setMultiAnswers] = useState<Record<string, string[]>>({});
   const [textAnswers, setTextAnswers] = useState<Record<string, string>>({});
+
+  // Conditional POS questions inside Step 3
+  const [needsPos, setNeedsPos] = useState<'yes' | 'no' | ''>(
+    parsedContext.productName.toLowerCase().includes('kioski') ? 'yes' : ''
+  );
+  const [ownsPos, setOwnsPos] = useState<'yes' | 'no' | ''>('');
+  const [terminalsCount, setTerminalsCount] = useState('');
+  const [monthlyVolume, setMonthlyVolume] = useState('');
+  const [posType, setPosType] = useState('');
+  const [cardProcessing, setCardProcessing] = useState<'yes' | 'no' | ''>('');
+
+  // Step 4 state (Timeline, Demo, Extra Notes)
+  const [timeline, setTimeline] = useState('');
+  const [demoInterest, setDemoInterest] = useState('');
   const [extraNotes, setExtraNotes] = useState('');
+
+  React.useEffect(() => {
+    if (parsedContext.segId) {
+      setSegmentId(parsedContext.segId);
+    }
+    if (parsedContext.productName.toLowerCase().includes('kioski')) {
+      setNeedsPos('yes');
+    }
+  }, [parsedContext]);
 
   const selectedSegment = copy.segments.find((s) => s.id === segmentId) || null;
 
   const scrollTop = () => {
+    if (mode === 'page') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1000,6 +1057,31 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
       }
       setStep(3);
       scrollTop();
+      return;
+    }
+
+    if (step === 3) {
+      if (!selectedSegment) {
+        setErrorMsg(copy.errors.step2Required);
+        scrollTop();
+        return;
+      }
+
+      const hasMissingQuestion = selectedSegment.questions.some((q) => {
+        if (q.type === 'single') return !singleAnswers[q.id];
+        if (q.type === 'multi') return (multiAnswers[q.id] || []).length === 0;
+        if (q.type === 'text') return !(textAnswers[q.id] || '').trim();
+        return false;
+      });
+
+      if (hasMissingQuestion) {
+        setErrorMsg(copy.errors.step3Required);
+        scrollTop();
+        return;
+      }
+
+      setStep(4);
+      scrollTop();
     }
   };
 
@@ -1007,18 +1089,26 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
     setErrorMsg('');
     if (step === 2) setStep(1);
     if (step === 3) setStep(2);
+    if (step === 4) setStep(3);
     scrollTop();
   };
 
   const buildDiagnosticSummary = (): string => {
     const L = copy.summaryLabels;
-    const lines: string[] = [
+    const PL = posCopy.summaryLabels;
+    const lines: string[] = [];
+
+    if (parsedContext.productName) {
+      lines.push(`• ${PL.interestedProduct}: ${parsedContext.productName}`, '');
+    }
+
+    lines.push(
       L.step1,
       `• ${L.name}: ${fullName.trim()}`,
       `• ${L.whatsapp}: ${whatsapp.trim()}`,
       `• ${L.company}: ${companyName.trim()}`,
-      `• ${L.location}: ${cityCountry.trim() || L.notInformed}`,
-    ];
+      `• ${L.location}: ${cityCountry.trim() || L.notInformed}`
+    );
 
     if (instagram.trim()) {
       lines.push(`• ${L.instagram}: ${instagram.trim()}`);
@@ -1054,6 +1144,35 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
       });
     }
 
+    if (needsPos) {
+      lines.push(
+        '',
+        PL.posHeader,
+        `• ${PL.needsPos}: ${needsPos === 'yes' ? posCopy.posQuestions.yes : posCopy.posQuestions.no}`
+      );
+      if (needsPos === 'yes') {
+        if (ownsPos) {
+          lines.push(
+            `• ${PL.ownPos}: ${ownsPos === 'yes' ? posCopy.posQuestions.yes : posCopy.posQuestions.no}`
+          );
+        }
+        if (terminalsCount) lines.push(`• ${PL.terminals}: ${terminalsCount}`);
+        if (monthlyVolume) lines.push(`• ${PL.volume}: ${monthlyVolume}`);
+        if (posType) lines.push(`• ${PL.posType}: ${posType}`);
+        if (cardProcessing) {
+          lines.push(
+            `• ${PL.cardProcessing}: ${
+              cardProcessing === 'yes' ? posCopy.posQuestions.yes : posCopy.posQuestions.no
+            }`
+          );
+        }
+      }
+    }
+
+    lines.push('', PL.step4Header);
+    if (timeline) lines.push(`• ${PL.timeline}: ${timeline}`);
+    if (demoInterest) lines.push(`• ${PL.demo}: ${demoInterest}`);
+
     if (extraNotes.trim()) {
       lines.push('', `• ${L.extra}:\n  → ${extraNotes.trim()}`);
     }
@@ -1070,15 +1189,8 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
       return;
     }
 
-    const hasMissingQuestion = selectedSegment.questions.some((q) => {
-      if (q.type === 'single') return !singleAnswers[q.id];
-      if (q.type === 'multi') return (multiAnswers[q.id] || []).length === 0;
-      if (q.type === 'text') return !(textAnswers[q.id] || '').trim();
-      return false;
-    });
-
-    if (hasMissingQuestion) {
-      setErrorMsg(copy.errors.step3Required);
+    if (!timeline || !demoInterest) {
+      setErrorMsg(posCopy.step4.errorRequired);
       scrollTop();
       return;
     }
@@ -1098,28 +1210,35 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
     scrollTop();
   };
 
-  const progressPercent = submitted ? 100 : (step / 3) * 100;
+  const progressPercent = submitted ? 100 : (step / 4) * 100;
+  const allStepsShort = [
+    copy.stepsShort[0],
+    copy.stepsShort[1],
+    copy.stepsShort[2],
+    posCopy.step4Short,
+  ];
 
-  return (
+  const cardContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-xs animate-in fade-in"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="diagnostic-modal-title"
+      className={
+        mode === 'page'
+          ? 'relative w-full max-w-3xl mx-auto flex flex-col bg-white rounded-2xl shadow-2xl border border-amber-200/80 overflow-hidden text-stone-900'
+          : 'relative w-full max-w-2xl max-h-[92vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-amber-200/80 overflow-hidden text-stone-900 animate-in zoom-in-95'
+      }
     >
-      <div className="relative w-full max-w-2xl max-h-[92vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-amber-200/80 overflow-hidden text-stone-900 animate-in zoom-in-95">
-        
         {/* Brand Header */}
         <div className="bg-gradient-to-r from-[#412213] via-[#4d2817] to-[#2e170d] px-5 sm:px-7 py-4 sm:py-5 text-white shrink-0 relative">
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 rounded-full bg-black/30 hover:bg-black/50 text-white transition cursor-pointer"
-            aria-label={copy.buttons.close}
-          >
-            <X className="w-5 h-5" />
-          </button>
+          {mode === 'modal' && (
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 p-1.5 rounded-full bg-black/30 hover:bg-black/50 text-white transition cursor-pointer"
+              aria-label={copy.buttons.close}
+            >
+              <X className="w-5 h-5" />
+            </button>
+          )}
 
-          <div className="flex items-center gap-3 pr-8">
+          <div className={`flex items-center gap-3 ${mode === 'modal' ? 'pr-8' : ''}`}>
             <EasyByzLightbulbIcon className="w-6 h-9 shrink-0" color="#ffffff" />
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
@@ -1131,22 +1250,22 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
                 </h3>
                 {!submitted && (
                   <span className="text-[11px] font-brand font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-amber-200">
-                    {copy.stepLabel(step)}
+                    {posCopy.stepLabel4(step)}
                   </span>
                 )}
               </div>
               <p className="text-[11px] sm:text-xs text-amber-100/90 font-medium leading-relaxed mt-0.5">
-                {copy.headerSubtitle}
+                {posCopy.headerSubtitle4}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Minimalist Progress Bar */}
+        {/* Minimalist Progress Bar (4 steps) */}
         <div className="bg-[#faf5ec] border-b border-stone-200/80 px-5 sm:px-7 py-2.5 shrink-0">
-          <div className="flex items-center justify-between text-[11px] font-brand font-bold uppercase tracking-wider mb-1.5">
-            {copy.stepsShort.map((label, idx) => {
-              const stepNum = (idx + 1) as 1 | 2 | 3;
+          <div className="flex items-center justify-between text-[11px] font-brand font-bold uppercase tracking-wider mb-1.5 gap-2">
+            {allStepsShort.map((label, idx) => {
+              const stepNum = (idx + 1) as 1 | 2 | 3 | 4;
               const isActive = !submitted && step === stepNum;
               const isDone = submitted || step > stepNum;
               return (
@@ -1161,7 +1280,7 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
                   }`}
                 >
                   <span
-                    className={`w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-black ${
+                    className={`w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-black shrink-0 ${
                       isActive
                         ? 'bg-[#de8a27] text-white'
                         : isDone
@@ -1171,7 +1290,7 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
                   >
                     {isDone && !isActive ? <Check className="w-2.5 h-2.5" /> : stepNum}
                   </span>
-                  <span className="hidden xs:inline sm:inline">{label}</span>
+                  <span className="hidden xs:inline sm:inline truncate">{label}</span>
                 </span>
               );
             })}
@@ -1191,8 +1310,41 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
         >
           <div
             ref={scrollContainerRef}
-            className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5"
+            className={
+              mode === 'page'
+                ? 'p-5 sm:p-8 space-y-5'
+                : 'flex-1 overflow-y-auto p-5 sm:p-7 space-y-5'
+            }
           >
+            {/* Friendly Pati conversational banner */}
+            {!submitted && (
+              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#faf5ec] border border-amber-200/80">
+                <img
+                  src={BRAND_INFO.founderImageUrl}
+                  alt="Pati - Easy Byz Creator"
+                  referrerPolicy="no-referrer"
+                  className="w-11 h-11 rounded-full object-cover object-top border-2 border-[#de8a27] shrink-0"
+                />
+                <div className="min-w-0">
+                  <span className="block font-brand font-black text-[11px] uppercase tracking-wider text-[#de8a27]">
+                    Pati · Easy Byz Creator
+                  </span>
+                  <p className="text-xs sm:text-sm text-[#412213] font-medium leading-snug mt-0.5">
+                    {posCopy.patiBubble[step]}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {parsedContext.productName && !submitted && (
+              <div className="px-3.5 py-2.5 rounded-xl bg-amber-50/90 border border-[#de8a27]/40 text-xs font-brand font-bold text-[#412213] flex items-center justify-between gap-2">
+                <span>
+                  {posCopy.summaryLabels.interestedProduct}:{' '}
+                  <strong className="text-[#de8a27]">{parsedContext.productName}</strong>
+                </span>
+              </div>
+            )}
+
             {errorMsg && (
               <div className="p-3.5 rounded-xl bg-amber-50 border border-[#de8a27]/40 text-[#412213] flex items-start gap-2.5 text-xs sm:text-sm font-medium">
                 <AlertCircle className="w-4 h-4 text-[#de8a27] shrink-0 mt-0.5" />
@@ -1220,7 +1372,7 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
                     onClick={onClose}
                     className="px-8 py-3 rounded-xl bg-[#de8a27] hover:bg-[#c9781b] text-white font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition cursor-pointer"
                   >
-                    {copy.buttons.close}
+                    {closeButtonLabel || copy.buttons.close}
                   </button>
                 </div>
               </div>
@@ -1566,7 +1718,334 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
                       </div>
                     ))}
 
-                    {/* Finalization optional field */}
+                    {/* Conditional In-Person POS / Self-Service Kiosk Section */}
+                    <div className="pt-4 border-t border-stone-200 space-y-4">
+                      <div>
+                        <label className="block text-xs sm:text-sm font-brand font-extrabold text-[#412213] mb-2.5">
+                          {posCopy.posToggle.question}
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setNeedsPos('yes');
+                              setErrorMsg('');
+                            }}
+                            className={`text-left p-4 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
+                              needsPos === 'yes'
+                                ? 'bg-amber-50 border-[#de8a27] ring-1 ring-[#de8a27]/40 shadow-sm'
+                                : 'bg-stone-50/70 border-stone-200 hover:border-[#de8a27]/50 hover:bg-white'
+                            }`}
+                          >
+                            <div
+                              className={`p-2 rounded-lg shrink-0 ${
+                                needsPos === 'yes'
+                                  ? 'bg-[#de8a27] text-white'
+                                  : 'bg-white border border-stone-200 text-[#412213]'
+                              }`}
+                            >
+                              <MonitorSmartphone className="w-5 h-5" />
+                            </div>
+                            <div className="min-w-0">
+                              <span className="block font-brand font-black text-xs sm:text-sm text-[#412213]">
+                                {posCopy.posToggle.yesLabel}
+                              </span>
+                              <span className="block text-[11px] text-stone-500 mt-0.5 leading-snug">
+                                {posCopy.posToggle.yesSub}
+                              </span>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setNeedsPos('no');
+                              setErrorMsg('');
+                            }}
+                            className={`text-left p-4 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
+                              needsPos === 'no'
+                                ? 'bg-amber-50 border-[#de8a27] ring-1 ring-[#de8a27]/40 shadow-sm'
+                                : 'bg-stone-50/70 border-stone-200 hover:border-[#de8a27]/50 hover:bg-white'
+                            }`}
+                          >
+                            <div
+                              className={`p-2 rounded-lg shrink-0 ${
+                                needsPos === 'no'
+                                  ? 'bg-[#de8a27] text-white'
+                                  : 'bg-white border border-stone-200 text-[#412213]'
+                              }`}
+                            >
+                              <XCircle className="w-5 h-5" />
+                            </div>
+                            <div className="min-w-0">
+                              <span className="block font-brand font-black text-xs sm:text-sm text-[#412213]">
+                                {posCopy.posToggle.noLabel}
+                              </span>
+                              <span className="block text-[11px] text-stone-500 mt-0.5 leading-snug">
+                                {posCopy.posToggle.noSub}
+                              </span>
+                            </div>
+                          </button>
+                        </div>
+                      </div>
+
+                      {needsPos === 'yes' && (
+                        <div className="p-4 sm:p-5 rounded-xl bg-[#faf5ec] border border-amber-200/80 space-y-4">
+                          <div className="border-b border-amber-200/70 pb-2.5">
+                            <h5 className="font-brand font-black text-xs sm:text-sm uppercase tracking-wider text-[#de8a27]">
+                              {posCopy.posQuestions.sectionTitle}
+                            </h5>
+                            <p className="text-[11px] sm:text-xs text-stone-600 mt-0.5">
+                              {posCopy.posQuestions.sectionSub}
+                            </p>
+                          </div>
+
+                          {/* Already own POS? */}
+                          <div>
+                            <label className="block text-xs font-brand font-extrabold text-[#412213] mb-2">
+                              {posCopy.posQuestions.ownPosLabel}
+                            </label>
+                            <div className="grid grid-cols-2 gap-2.5">
+                              {(['yes', 'no'] as const).map((val) => {
+                                const active = ownsPos === val;
+                                return (
+                                  <button
+                                    key={val}
+                                    type="button"
+                                    onClick={() => setOwnsPos(val)}
+                                    className={`py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-brand font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+                                      active
+                                        ? 'bg-white border-[#de8a27] text-[#412213] ring-1 ring-[#de8a27]/40 shadow-xs'
+                                        : 'bg-white/70 border-stone-200 text-stone-700 hover:border-[#de8a27]/50'
+                                    }`}
+                                  >
+                                    {val === 'yes' ? (
+                                      <CheckCircle2 className="w-4 h-4 text-[#de8a27]" />
+                                    ) : (
+                                      <XCircle className="w-4 h-4 text-stone-400" />
+                                    )}
+                                    <span>
+                                      {val === 'yes' ? posCopy.posQuestions.yes : posCopy.posQuestions.no}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          {/* Terminals + Monthly Volume */}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-xs font-brand font-extrabold text-[#412213] mb-2">
+                                {posCopy.posQuestions.terminalsLabel}
+                              </label>
+                              <div className="grid grid-cols-2 gap-2">
+                                {posCopy.posQuestions.terminalsOptions.map((opt) => {
+                                  const active = terminalsCount === opt;
+                                  return (
+                                    <button
+                                      key={opt}
+                                      type="button"
+                                      onClick={() => setTerminalsCount(opt)}
+                                      className={`py-2 px-3 rounded-lg border text-xs font-brand font-bold transition cursor-pointer ${
+                                        active
+                                          ? 'bg-[#412213] border-[#412213] text-[#de8a27]'
+                                          : 'bg-white border-stone-200 text-stone-700 hover:border-[#de8a27]/50'
+                                      }`}
+                                    >
+                                      {opt}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-brand font-extrabold text-[#412213] mb-2">
+                                {posCopy.posQuestions.volumeLabel}
+                              </label>
+                              <select
+                                value={monthlyVolume}
+                                onChange={(e) => setMonthlyVolume(e.target.value)}
+                                className="w-full px-3 py-2.5 rounded-lg border border-stone-200 bg-white text-xs sm:text-sm text-stone-800 font-medium focus:border-[#de8a27] focus:outline-none"
+                              >
+                                <option value="">—</option>
+                                {posCopy.posQuestions.volumeOptions.map((vol) => (
+                                  <option key={vol} value={vol}>
+                                    {vol}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          </div>
+
+                          {/* Format of POS System */}
+                          <div>
+                            <label className="block text-xs font-brand font-extrabold text-[#412213] mb-2">
+                              {posCopy.posQuestions.posTypeLabel}
+                            </label>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                              {posCopy.posQuestions.posTypeOptions.map((item) => {
+                                const active = posType === item.label;
+                                const IconComp =
+                                  item.id === 'complete'
+                                    ? MonitorSmartphone
+                                    : item.id === 'tablet'
+                                    ? Tablet
+                                    : item.id === 'software'
+                                    ? Laptop
+                                    : HelpCircle;
+                                return (
+                                  <button
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() => setPosType(item.label)}
+                                    className={`p-3 rounded-xl border text-left transition flex items-center gap-2.5 cursor-pointer ${
+                                      active
+                                        ? 'bg-white border-[#de8a27] text-[#412213] font-bold ring-1 ring-[#de8a27]/40 shadow-xs'
+                                        : 'bg-white/70 border-stone-200 text-stone-700 hover:border-[#de8a27]/50'
+                                    }`}
+                                  >
+                                    <IconComp className="w-4 h-4 text-[#de8a27] shrink-0" />
+                                    <span className="text-xs leading-snug">{item.label}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          {/* Card processing interest */}
+                          <div>
+                            <label className="block text-xs font-brand font-extrabold text-[#412213] mb-2">
+                              {posCopy.posQuestions.cardProcessingLabel}
+                            </label>
+                            <div className="grid grid-cols-2 gap-2.5 mb-2">
+                              {(['yes', 'no'] as const).map((val) => {
+                                const active = cardProcessing === val;
+                                return (
+                                  <button
+                                    key={val}
+                                    type="button"
+                                    onClick={() => setCardProcessing(val)}
+                                    className={`py-2 px-3 rounded-xl border text-xs sm:text-sm font-brand font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+                                      active
+                                        ? 'bg-white border-[#de8a27] text-[#412213] ring-1 ring-[#de8a27]/40 shadow-xs'
+                                        : 'bg-white/70 border-stone-200 text-stone-700 hover:border-[#de8a27]/50'
+                                    }`}
+                                  >
+                                    {val === 'yes' && <CreditCard className="w-4 h-4 text-[#de8a27]" />}
+                                    <span>
+                                      {val === 'yes' ? posCopy.posQuestions.yes : posCopy.posQuestions.no}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                            <p className="text-[11px] text-stone-500 leading-relaxed">
+                              {posCopy.posQuestions.cardProcessingHint}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* ETAPA 4: PRAZO, DEMONSTRAÇÃO & DETALHES FINAIS */}
+                {step === 4 && (
+                  <div className="space-y-5">
+                    <div>
+                      <h4 className="font-brand font-black text-base sm:text-lg text-[#412213]">
+                        {posCopy.step4.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                        {posCopy.step4.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Timeline Question with visual cards */}
+                    <div>
+                      <label className="block text-xs sm:text-sm font-brand font-extrabold text-[#412213] mb-2.5">
+                        {posCopy.step4.timelineLabel} <span className="text-[#de8a27]">*</span>
+                      </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {posCopy.step4.timelineOptions.map((item) => {
+                          const active = timeline === item.label;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => {
+                                setTimeline(item.label);
+                                if (errorMsg) setErrorMsg('');
+                              }}
+                              className={`p-4 rounded-xl border text-left transition flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 cursor-pointer ${
+                                active
+                                  ? 'bg-amber-50 border-[#de8a27] ring-1 ring-[#de8a27]/40 shadow-sm'
+                                  : 'bg-stone-50/70 border-stone-200 hover:border-[#de8a27]/50 hover:bg-white'
+                              }`}
+                            >
+                              <div
+                                className={`p-2 rounded-lg shrink-0 ${
+                                  active
+                                    ? 'bg-[#de8a27] text-white'
+                                    : 'bg-white border border-stone-200 text-[#de8a27]'
+                                }`}
+                              >
+                                <Clock className="w-4 h-4" />
+                              </div>
+                              <span
+                                className={`text-xs sm:text-sm font-brand ${
+                                  active ? 'font-black text-[#412213]' : 'font-bold text-stone-800'
+                                }`}
+                              >
+                                {item.label}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Free Demo Question */}
+                    <div>
+                      <label className="block text-xs sm:text-sm font-brand font-extrabold text-[#412213] mb-2.5">
+                        {posCopy.step4.demoLabel} <span className="text-[#de8a27]">*</span>
+                      </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        {posCopy.step4.demoOptions.map((opt) => {
+                          const active = demoInterest === opt;
+                          return (
+                            <button
+                              key={opt}
+                              type="button"
+                              onClick={() => {
+                                setDemoInterest(opt);
+                                if (errorMsg) setErrorMsg('');
+                              }}
+                              className={`px-4 py-3 rounded-xl border text-xs sm:text-sm font-brand transition flex items-center justify-between gap-2 cursor-pointer ${
+                                active
+                                  ? 'bg-amber-50 border-[#de8a27] text-[#412213] font-black shadow-xs'
+                                  : 'bg-stone-50/70 border-stone-200 text-stone-700 font-bold hover:border-[#de8a27]/50 hover:bg-white'
+                              }`}
+                            >
+                              <span>{opt}</span>
+                              <span
+                                className={`w-4 h-4 rounded-full border shrink-0 flex items-center justify-center ${
+                                  active
+                                    ? 'bg-[#de8a27] border-[#de8a27] text-white'
+                                    : 'border-stone-300 bg-white'
+                                }`}
+                              >
+                                {active && <Check className="w-2.5 h-2.5" />}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Optional Extra Notes */}
                     <div className="pt-3 border-t border-stone-100">
                       <label
                         htmlFor="diag-extra-notes"
@@ -1576,7 +2055,7 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
                       </label>
                       <textarea
                         id="diag-extra-notes"
-                        rows={2}
+                        rows={3}
                         placeholder={copy.step3.extraPlaceholder}
                         value={extraNotes}
                         onChange={(e) => setExtraNotes(e.target.value)}
@@ -1605,7 +2084,7 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
                 <div />
               )}
 
-              {step < 3 ? (
+              {step < 4 ? (
                 <button
                   type="button"
                   onClick={handleNext}
@@ -1627,6 +2106,20 @@ export const DiagnosticQuoteModal: React.FC<DiagnosticQuoteModalProps> = ({ onCl
           )}
         </form>
       </div>
+  );
+
+  if (mode === 'page') {
+    return cardContent;
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-xs animate-in fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="diagnostic-modal-title"
+    >
+      {cardContent}
     </div>
   );
 };

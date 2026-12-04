@@ -7,10 +7,9 @@ import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
   onNavigate: (page: PageView) => void;
-  onOpenModal: (modalType: 'parceiro' | 'onde-encontrar') => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { language, t } = useLanguage();
 
   const whatsappGreetings = {
@@ -21,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
   const whatsappHref = `${BRAND_INFO.whatsapp}?text=${encodeURIComponent(whatsappGreetings[language] || whatsappGreetings.PT)}`;
 
   return (
-    <footer className="w-full bg-[#201009] text-stone-300 py-12 border-t border-[#412213] select-none">
+    <footer className="w-full bg-stone-950 text-stone-300 py-12 border-t border-white/10 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 items-center md:items-start text-center md:text-left">
@@ -71,6 +70,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
               </li>
               <li>
                 <button
+                  onClick={() => onNavigate('nossos-produtos')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.nossosProdutos}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('brand-print')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.brandPrint}
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onNavigate('contato')}
                   className="hover:text-[#de8a27] transition cursor-pointer"
                 >
@@ -88,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
             <ul className="space-y-2 text-xs font-semibold text-stone-300">
               <li>
                 <button
-                  onClick={() => onOpenModal('parceiro')}
+                  onClick={() => onNavigate('parceiro')}
                   className="hover:text-[#de8a27] transition cursor-pointer"
                 >
                   {t.nav.partner}
@@ -96,7 +111,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
               </li>
               <li>
                 <button
-                  onClick={() => onOpenModal('onde-encontrar')}
+                  onClick={() => onNavigate('onde-encontrar')}
                   className="hover:text-[#de8a27] transition cursor-pointer"
                 >
                   {t.nav.whereToFind}

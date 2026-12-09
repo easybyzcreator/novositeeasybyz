@@ -1,5 +1,5 @@
 import { HeaderSlide, ProductItem, DifferentialItem } from '../types';
-import heroCustomSoftwareImg from '../assets/images/hero_custom_software_tech_v3_1796779419335.jpg';
+import heroCustomSoftwareImg from '../assets/images/hero_custom_software_bright_1796837067408.jpg';
 import heroEasyKioskiImg from '../assets/images/hero_easy_kioski_real_screen_1796779722754.jpg';
 import heroStreetFairPosImg from '../assets/images/hero_street_fair_pos_1796077188184.jpg';
 import heroGlobalBusinessImg from '../assets/images/hero_global_business_1796077188476.jpg';
@@ -25,7 +25,7 @@ import homeCardWebsitesPwaImg from '../assets/images/home_card_websites_pwa_1796
 import homeCardDigitalMenuImg from '../assets/images/home_card_digital_menu_1796763816034.jpg';
 import homeCardOnlineBookingImg from '../assets/images/home_card_online_booking_1796763815893.jpg';
 import homeCardKioskPosImg from '../assets/images/home_card_kiosk_pos_1796763817369.jpg';
-import heroNossosProdutosAppsImg from '../assets/images/hero_nossos_produtos_apps_1796422113068.jpg';
+import heroNossosProdutosAppsImg from '../assets/images/hero_nossos_produtos_lounge_1796837067853.jpg';
 import heroBrandPrintStudioImg from '../assets/images/hero_brand_print_studio_1796425020923.jpg';
 import brandPrintShowcaseImg from '../assets/images/brand_print_showcase_real_screen_1796779140078.jpg';
 import brandPrintProjectKiosksImg from '../assets/images/brand_print_kiosk_real_screen_1796764389325.jpg';
@@ -33,7 +33,7 @@ import brandPrintProjectPackagingImg from '../assets/images/brand_print_project_
 import brandPrintProjectInteriorImg from '../assets/images/brand_print_project_interior_1796753063636.jpg';
 import easyByzBulbWhite from '../assets/images/easybyz_bulb_white.png';
 import easyByzBulbAmber from '../assets/images/easybyz_bulb_amber.png';
-import sobreGlobalMapImg from '../assets/images/sobre_global_map_connections_1796780467644.jpg';
+import sobreGlobalMapImg from '../assets/images/sobre_global_map_orange_1796837283694.jpg';
 
 export const BRAND_MEDIA = {
   heroCustomSoftware: heroCustomSoftwareImg,

@@ -118,7 +118,8 @@ export const NossosProdutosPage: React.FC<NossosProdutosPageProps> = ({ onNaviga
             backgroundImage: `url(${BRAND_MEDIA.heroNossosProdutosApps})`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-black/35" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_66%_46%_at_50%_62%,rgba(14,7,3,0.72)_0%,rgba(14,7,3,0.38)_60%,rgba(14,7,3,0.05)_100%)]" />
 
         <div className="relative z-10 w-full max-w-4xl mx-auto px-4 text-center">
           <span className="inline-block text-[#de8a27] text-xs sm:text-sm font-black tracking-widest uppercase mb-3 sm:mb-4">

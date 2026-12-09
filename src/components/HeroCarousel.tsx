@@ -67,9 +67,18 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onNavigate }) => {
               }}
             />
 
-            {/* Dark & warm ambient overlays to ensure pristine contrast */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/70" />
-            <div className="absolute inset-0 bg-amber-950/20 mix-blend-multiply" />
+            {/* Dark & warm ambient overlays to ensure pristine contrast without dimming the bright desk/backlight on Slide 1 */}
+            {slide.id === 1 ? (
+              <>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/20" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_44%_at_50%_58%,rgba(12,6,3,0.68)_0%,rgba(12,6,3,0.34)_58%,rgba(12,6,3,0.06)_100%)]" />
+              </>
+            ) : (
+              <>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/70" />
+                <div className="absolute inset-0 bg-amber-950/20 mix-blend-multiply" />
+              </>
+            )}
 
             {/* Slide Content Layout - Generous top spacing so cursive heading has plenty of room below navigation menu */}
             <div className="relative z-20 w-full h-full max-w-5xl mx-auto px-5 sm:px-12 flex flex-col items-center justify-center text-center pt-48 sm:pt-52 md:pt-56 lg:pt-64 pb-14 sm:pb-16">

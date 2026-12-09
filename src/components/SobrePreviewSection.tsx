@@ -45,7 +45,7 @@ export const SobrePreviewSection: React.FC<SobrePreviewSectionProps> = ({ onNavi
 
         {/* Script Heading & Text Content */}
         <div className="max-w-3xl flex flex-col items-center">
-          <h2 className="font-script text-4xl sm:text-5xl md:text-6xl text-[#412213] leading-tight">
+          <h2 className="font-script text-4xl sm:text-5xl md:text-6xl text-[#412213] leading-tight whitespace-pre-line">
             {t.sobrePreview.title}
           </h2>
 

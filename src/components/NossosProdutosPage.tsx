@@ -21,6 +21,9 @@ import {
   X,
   MessageCircle,
   AlertCircle,
+  ExternalLink,
+  Play,
+  Tablet,
 } from 'lucide-react';
 import { PageView } from '../types';
 import { useLanguage } from '../context/LanguageContext';
@@ -62,10 +65,26 @@ export const NossosProdutosPage: React.FC<NossosProdutosPageProps> = ({ onNaviga
   const { language, t } = useLanguage();
   const [selectedNiche, setSelectedNiche] = useState<'all' | PortfolioNicheId>('all');
   const [activeProduct, setActiveProduct] = useState<PortfolioProductItem | null>(null);
+  const [simulationProduct, setSimulationProduct] = useState<PortfolioProductItem | null>(null);
+  const [simViewport, setSimViewport] = useState<'mobile' | 'desktop'>('mobile');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (simulationProduct) {
+          setSimulationProduct(null);
+        } else if (activeProduct) {
+          setActiveProduct(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [simulationProduct, activeProduct]);
 
   const visibleNiches =
     selectedNiche === 'all'
@@ -243,6 +262,32 @@ export const NossosProdutosPage: React.FC<NossosProdutosPageProps> = ({ onNaviga
                           <span>{t.nossosProdutosPage.readMoreBtn}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
+
+                        {product.demoUrl && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSimViewport(product.id === 'easy-kioski-pos' ? 'desktop' : 'mobile');
+                              setSimulationProduct(product);
+                            }}
+                            className="mt-2 w-full py-2.5 px-4 rounded-xl bg-[#412213] hover:bg-[#de8a27] text-[#de8a27] hover:text-white border border-[#412213] hover:border-[#de8a27] font-brand font-black text-xs uppercase tracking-wider transition-colors shadow-2xs flex items-center justify-center gap-2 cursor-pointer"
+                          >
+                            <Play className="w-3.5 h-3.5 fill-current" />
+                            <span>{t.nossosProdutosPage.trySimulationBtn}</span>
+                          </button>
+                        )}
+
+                        {product.externalUrl && (
+                          <a
+                            href={product.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 w-full py-2.5 px-4 rounded-xl bg-[#412213] hover:bg-[#de8a27] text-[#de8a27] hover:text-white border border-[#412213] hover:border-[#de8a27] font-brand font-black text-xs uppercase tracking-wider transition-colors shadow-2xs flex items-center justify-center gap-2 cursor-pointer"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            <span>{pCopy.externalUrlLabel || t.nossosProdutosPage.openExternalTabBtn}</span>
+                          </a>
+                        )}
                       </div>
                     );
                   })}
@@ -493,25 +538,159 @@ export const NossosProdutosPage: React.FC<NossosProdutosPageProps> = ({ onNaviga
               </div>
 
               {/* Action Footer */}
-              <div className="px-6 py-4 bg-[#faf5ec] border-t border-stone-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <div className="px-6 py-4 bg-[#faf5ec] border-t border-stone-200 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => handleAcquire(activeProduct)}
-                  className="flex-1 px-6 py-3 rounded-xl bg-[#de8a27] hover:bg-[#c9781b] text-white font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+                  className="flex-1 min-w-[180px] px-6 py-3 rounded-xl bg-[#de8a27] hover:bg-[#c9781b] text-white font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>{t.nossosProdutosPage.acquireBtn}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
+                {activeProduct.demoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const target = activeProduct;
+                      setActiveProduct(null);
+                      setSimViewport(target.id === 'easy-kioski-pos' ? 'desktop' : 'mobile');
+                      setSimulationProduct(target);
+                    }}
+                    className="flex-1 min-w-[180px] px-5 py-3 rounded-xl bg-[#412213] hover:bg-[#2a150c] text-[#de8a27] font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>{t.nossosProdutosPage.trySimulationBtn}</span>
+                  </button>
+                )}
+
+                {activeProduct.externalUrl && (
+                  <a
+                    href={activeProduct.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-w-[200px] px-5 py-3 rounded-xl bg-[#2a150c] hover:bg-[#412213] text-[#de8a27] font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition flex items-center justify-center gap-2"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>{pCopy.externalUrlLabel || t.nossosProdutosPage.openExternalTabBtn}</span>
+                  </a>
+                )}
+
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 px-5 py-3 rounded-xl border-2 border-[#412213] text-[#412213] hover:bg-[#412213] hover:text-white font-brand font-black text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2"
+                  className="flex-1 min-w-[180px] px-5 py-3 rounded-xl border-2 border-[#412213] text-[#412213] hover:bg-[#412213] hover:text-white font-brand font-black text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.nossosProdutosPage.whatsappBtn}</span>
                 </a>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Embedded Interactive App Simulation Modal */}
+      {simulationProduct && simulationProduct.demoUrl && (() => {
+        const sCopy = simulationProduct.copy[language] || simulationProduct.copy.PT;
+        const IconComp = PRODUCT_ICONS[simulationProduct.iconKey];
+
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="simulation-modal-title"
+          >
+            <div className="relative w-full max-w-6xl h-[92vh] flex flex-col bg-[#1a0d07] rounded-2xl shadow-2xl border border-[#de8a27]/40 overflow-hidden text-white animate-in zoom-in-95">
+              {/* Simulation Header Bar */}
+              <div className="px-4 sm:px-6 py-3.5 bg-[#241108] border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-[#1a0d07] border border-[#de8a27]/40 shrink-0">
+                    <IconComp className="w-5 h-5 text-[#de8a27]" />
+                  </div>
+                  <div>
+                    <span className="block font-brand font-black text-[10px] uppercase tracking-widest text-[#de8a27]">
+                      {t.nossosProdutosPage.simulationModalBadge}
+                    </span>
+                    <h3
+                      id="simulation-modal-title"
+                      className="font-brand font-black text-sm sm:text-lg text-white leading-tight"
+                    >
+                      {sCopy.name}
+                    </h3>
+                  </div>
+                </div>
+
+                {/* Viewport Switcher + External Tab + Close */}
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <div className="hidden sm:flex items-center bg-[#140904] p-1 rounded-lg border border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => setSimViewport('mobile')}
+                      className={`px-3 py-1.5 rounded-md text-[11px] font-brand font-bold uppercase tracking-wider transition flex items-center gap-1.5 cursor-pointer ${
+                        simViewport === 'mobile'
+                          ? 'bg-[#de8a27] text-white'
+                          : 'text-stone-300 hover:text-white'
+                      }`}
+                    >
+                      <Smartphone className="w-3.5 h-3.5" />
+                      <span>{t.nossosProdutosPage.mobileViewLabel}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSimViewport('desktop')}
+                      className={`px-3 py-1.5 rounded-md text-[11px] font-brand font-bold uppercase tracking-wider transition flex items-center gap-1.5 cursor-pointer ${
+                        simViewport === 'desktop'
+                          ? 'bg-[#de8a27] text-white'
+                          : 'text-stone-300 hover:text-white'
+                      }`}
+                    >
+                      <Tablet className="w-3.5 h-3.5" />
+                      <span>{t.nossosProdutosPage.tabletViewLabel}</span>
+                    </button>
+                  </div>
+
+                  <a
+                    href={simulationProduct.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-brand font-bold uppercase tracking-wider transition flex items-center gap-1.5"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span className="hidden md:inline">{t.nossosProdutosPage.openExternalTabBtn}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setSimulationProduct(null)}
+                    className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+                    aria-label={t.nossosProdutosPage.closeBtn}
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Embedded Viewport Container */}
+              <div className="flex-1 bg-[#140a05] p-3 sm:p-5 flex items-center justify-center overflow-hidden">
+                <div
+                  className={`h-full transition-all duration-300 bg-white overflow-hidden shadow-2xl ${
+                    simViewport === 'mobile'
+                      ? 'w-full max-w-[400px] rounded-[28px] border-[6px] border-[#2e180e]'
+                      : 'w-full max-w-5xl rounded-xl border border-white/15'
+                  }`}
+                >
+                  <iframe
+                    src={simulationProduct.demoUrl}
+                    title={sCopy.name}
+                    className="w-full h-full border-0 bg-white"
+                    loading="lazy"
+                    allow="fullscreen"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  />
+                </div>
               </div>
             </div>
           </div>

@@ -21,7 +21,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const containerSizes = {
     sm: 'h-10 sm:h-12',
     md: 'h-14 sm:h-16 md:h-20',
-    header: 'h-[68px] sm:h-[78px] md:h-24',
+    header: 'h-[108px] sm:h-[112px] lg:h-24',
     lg: 'h-20 sm:h-24 md:h-28',
   };
 

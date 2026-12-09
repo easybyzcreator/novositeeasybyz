@@ -72,9 +72,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onNavigate }) => {
             <div className="absolute inset-0 bg-amber-950/20 mix-blend-multiply" />
 
             {/* Slide Content Layout - Generous top spacing so cursive heading has plenty of room below navigation menu */}
-            <div className="relative z-20 w-full h-full max-w-5xl mx-auto px-5 sm:px-12 flex flex-col items-center justify-center text-center pt-44 sm:pt-48 md:pt-56 lg:pt-64 pb-14 sm:pb-16">
+            <div className="relative z-20 w-full h-full max-w-5xl mx-auto px-5 sm:px-12 flex flex-col items-center justify-center text-center pt-48 sm:pt-52 md:pt-56 lg:pt-64 pb-14 sm:pb-16">
               <h1
-                className="font-script text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)] leading-[1.25] tracking-wide mt-4 sm:mt-6 mb-3 sm:mb-5 px-2 whitespace-pre-line"
+                className="font-script text-[28px] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)] leading-[1.25] tracking-wide mt-4 sm:mt-6 mb-3 sm:mb-5 px-1 whitespace-pre-line"
                 style={{ color: slide.scriptColor || '#ffffff' }}
               >
                 {slide.scriptHeading}

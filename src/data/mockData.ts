@@ -1,20 +1,39 @@
 import { HeaderSlide, ProductItem, DifferentialItem } from '../types';
-import heroCustomSoftwareImg from '../assets/images/hero_custom_software_1796077187377.jpg';
-import heroEasyKioskiImg from '../assets/images/hero_easy_kioski_1796077187281.jpg';
+import heroCustomSoftwareImg from '../assets/images/hero_custom_software_tech_v3_1796779419335.jpg';
+import heroEasyKioskiImg from '../assets/images/hero_easy_kioski_real_screen_1796779722754.jpg';
 import heroStreetFairPosImg from '../assets/images/hero_street_fair_pos_1796077188184.jpg';
 import heroGlobalBusinessImg from '../assets/images/hero_global_business_1796077188476.jpg';
 import cardDigitalMenuImg from '../assets/images/card_digital_menu_1796077188961.jpg';
-import cardKioskTerminalImg from '../assets/images/card_kiosk_terminal_1796077189505.jpg';
+import cardKioskTerminalImg from '../assets/images/card_kiosk_real_screen_1796764390785.jpg';
 import contactHumanServiceImg from '../assets/images/contact_human_service_1796419269859.jpg';
-import productBeautyStudioImg from '../assets/images/product_beauty_studio_1796419270150.jpg';
-import productTravelHospitalityImg from '../assets/images/product_travel_hospitality_1796419270420.jpg';
+import productBeautyStudioImg from '../assets/images/niche_easy_beauty_haircut_1796763309152.jpg';
+import productTravelHospitalityImg from '../assets/images/niche_easy_travel_group_1796763310217.jpg';
 import productNeuroCareImg from '../assets/images/product_neuro_care_1796419271627.jpg';
 import productThriftRetailImg from '../assets/images/product_thrift_retail_1796419271219.jpg';
-import productEasyFlowImg from '../assets/images/product_easy_flow_1796419271381.jpg';
+import productEasyFlowImg from '../assets/images/niche_easy_flow_venues_1796763309733.jpg';
+import nicheEasyMenuImg from '../assets/images/niche_easy_menu_mealprep_1796761682253.jpg';
+import nicheEasyCakeImg from '../assets/images/niche_easy_cake_bakery_1796761682769.jpg';
+import nicheEasyBarberImg from '../assets/images/niche_easy_barber_shop_1796761683226.jpg';
+import nicheEasyNailsImg from '../assets/images/niche_easy_nails_client_1796763310082.jpg';
+import nicheEasyWaxingImg from '../assets/images/niche_easy_waxing_spa_1796761681794.jpg';
+import nicheEasyBookingImg from '../assets/images/niche_easy_booking_villa_1796761684512.jpg';
+import nicheEasyKioskiImg from '../assets/images/niche_easy_kioski_counter_1796762678427.jpg';
+import nicheEasyRoutineImg from '../assets/images/niche_easy_routine_kids_1796762679193.jpg';
+import nicheAppsCustomImg from '../assets/images/niche_apps_custom_work_1796762678154.jpg';
+import nicheWebsitesStudioImg from '../assets/images/niche_websites_studio_1796762678622.jpg';
+import homeCardWebsitesPwaImg from '../assets/images/home_card_websites_pwa_1796763815441.jpg';
+import homeCardDigitalMenuImg from '../assets/images/home_card_digital_menu_1796763816034.jpg';
+import homeCardOnlineBookingImg from '../assets/images/home_card_online_booking_1796763815893.jpg';
+import homeCardKioskPosImg from '../assets/images/home_card_kiosk_pos_1796763817369.jpg';
 import heroNossosProdutosAppsImg from '../assets/images/hero_nossos_produtos_apps_1796422113068.jpg';
 import heroBrandPrintStudioImg from '../assets/images/hero_brand_print_studio_1796425020923.jpg';
+import brandPrintShowcaseImg from '../assets/images/brand_print_showcase_real_screen_1796779140078.jpg';
+import brandPrintProjectKiosksImg from '../assets/images/brand_print_kiosk_real_screen_1796764389325.jpg';
+import brandPrintProjectPackagingImg from '../assets/images/brand_print_project_packaging_1796753064109.jpg';
+import brandPrintProjectInteriorImg from '../assets/images/brand_print_project_interior_1796753063636.jpg';
 import easyByzBulbWhite from '../assets/images/easybyz_bulb_white.png';
 import easyByzBulbAmber from '../assets/images/easybyz_bulb_amber.png';
+import sobreGlobalMapImg from '../assets/images/sobre_global_map_connections_1796780467644.jpg';
 
 export const BRAND_MEDIA = {
   heroCustomSoftware: heroCustomSoftwareImg,
@@ -23,6 +42,10 @@ export const BRAND_MEDIA = {
   heroGlobalBusiness: heroGlobalBusinessImg,
   heroNossosProdutosApps: heroNossosProdutosAppsImg,
   heroBrandPrint: heroBrandPrintStudioImg,
+  brandPrintShowcase: brandPrintShowcaseImg,
+  brandPrintProjectKiosks: brandPrintProjectKiosksImg,
+  brandPrintProjectPackaging: brandPrintProjectPackagingImg,
+  brandPrintProjectInterior: brandPrintProjectInteriorImg,
   cardDigitalMenu: cardDigitalMenuImg,
   cardKioskTerminal: cardKioskTerminalImg,
   contactHumanService: contactHumanServiceImg,
@@ -31,8 +54,23 @@ export const BRAND_MEDIA = {
   productNeuroCare: productNeuroCareImg,
   productThriftRetail: productThriftRetailImg,
   productEasyFlow: productEasyFlowImg,
+  nicheEasyMenu: nicheEasyMenuImg,
+  nicheEasyCake: nicheEasyCakeImg,
+  nicheEasyBarber: nicheEasyBarberImg,
+  nicheEasyNails: nicheEasyNailsImg,
+  nicheEasyWaxing: nicheEasyWaxingImg,
+  nicheEasyBooking: nicheEasyBookingImg,
+  nicheEasyKioski: nicheEasyKioskiImg,
+  nicheEasyRoutine: nicheEasyRoutineImg,
+  nicheAppsCustom: nicheAppsCustomImg,
+  nicheWebsitesStudio: nicheWebsitesStudioImg,
+  homeCardWebsitesPwa: homeCardWebsitesPwaImg,
+  homeCardDigitalMenu: homeCardDigitalMenuImg,
+  homeCardOnlineBooking: homeCardOnlineBookingImg,
+  homeCardKioskPos: homeCardKioskPosImg,
   bulbWhite: easyByzBulbWhite,
   bulbAmber: easyByzBulbAmber,
+  sobreGlobalMap: sobreGlobalMapImg,
 };
 
 export const BRAND_INFO = {
@@ -117,8 +155,8 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     includedStack: 'Design sob medida, domínio próprio, PWA instalável no iOS e Android, multilíngue (PT/EN/ES) e painel administrativo.',
     paymentAdvantage: 'ARQUITETURA PRÓPRIA: SEM COMISSÕES POR VENDA OU TRAVAS DE PLATAFORMAS ENGESSADAS.',
     featured: true,
-    imageUrl: heroCustomSoftwareImg,
-    secondaryImageUrl: heroGlobalBusinessImg,
+    imageUrl: homeCardWebsitesPwaImg,
+    secondaryImageUrl: heroCustomSoftwareImg,
     packageGraphic: {
       badgeBg: '#412213',
       badgeText: '#de8a27',
@@ -148,8 +186,8 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     includedStack: 'QR Code para mesas, carrinho instantâneo, variações e adicionais, atualização em tempo real e integração direta de pagamento.',
     paymentAdvantage: 'ECONOMIA REAL: REDUZA TAXAS DE INTERMEDIAÇÃO CONECTANDO SEU PRÓPRIO GATEWAY.',
     featured: true,
-    imageUrl: cardDigitalMenuImg,
-    secondaryImageUrl: heroCustomSoftwareImg,
+    imageUrl: homeCardDigitalMenuImg,
+    secondaryImageUrl: cardDigitalMenuImg,
     packageGraphic: {
       badgeBg: '#412213',
       badgeText: '#fde047',
@@ -179,8 +217,8 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     includedStack: 'Calendário por profissional, regras de duração e intervalo, lembretes de atendimento, cadastro de clientes e pagamento antecipado opcional.',
     paymentAdvantage: 'FLEXIBILIDADE TOTAL: RECEBA SINAIS OU PAGAMENTOS COM AS MENORES TAXAS DE INTEGRAÇÃO.',
     featured: true,
-    imageUrl: cardDigitalMenuImg,
-    secondaryImageUrl: heroGlobalBusinessImg,
+    imageUrl: homeCardOnlineBookingImg,
+    secondaryImageUrl: cardDigitalMenuImg,
     packageGraphic: {
       badgeBg: '#14532d',
       badgeText: '#ffffff',
@@ -210,8 +248,8 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     includedStack: 'Modo Totem/Autoatendimento, Modo Caixa Rápido para feiras de rua, fila de preparo na hora para cozinha/chapa e integração enxuta de pagamentos.',
     paymentAdvantage: 'MENORES TAXAS DE PAGAMENTO: INTEGRAÇÃO DIRETA SEM SOBRETAXAS DE INTERMEDIÁRIOS.',
     featured: true,
-    imageUrl: heroEasyKioskiImg,
-    secondaryImageUrl: cardKioskTerminalImg,
+    imageUrl: homeCardKioskPosImg,
+    secondaryImageUrl: heroEasyKioskiImg,
     packageGraphic: {
       badgeBg: '#7c2d12',
       badgeText: '#fde047',

@@ -185,6 +185,11 @@ export interface TranslationDictionary {
     whatsappBtn: string;
     whatsappProductPrefix: string;
     closeBtn: string;
+    trySimulationBtn: string;
+    simulationModalBadge: string;
+    mobileViewLabel: string;
+    tabletViewLabel: string;
+    openExternalTabBtn: string;
   };
   reviews: {
     eyebrow: string;
@@ -260,7 +265,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     carousel: [
       {
         id: 1,
-        scriptHeading: "Software Sob Medida para o Seu Negócio",
+        scriptHeading: "Software Sob Medida\npara o Seu Negócio",
         subtitle: "Desenvolvemos websites, aplicativos web (PWAs), cardápios digitais e sistemas personalizados para micro e pequenos negócios.",
         scriptColor: "#ffffff",
         subtitleColor: "#fef3c7",
@@ -282,7 +287,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
       {
         id: 3,
-        scriptHeading: "Feito para Feiras de Rua e Food Trucks",
+        scriptHeading: "Feito para Feiras de Rua\ne Food Trucks",
         subtitle: "Atendimento ultrarrápido para eventos e feiras com alto fluxo de clientes, com as menores taxas de integração do mercado.",
         scriptColor: "#ffffff",
         subtitleColor: "#fef3c7",
@@ -304,7 +309,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
     ],
     sobrePreview: {
-      title: "Tecnologia sob medida, sem engessamento",
+      title: "Tecnologia sob medida,\nsem engessamento",
       p1: "A Easy Byz Creator é uma empresa global de software que atende micro e pequenos negócios no mundo todo, com clientes ativos nos Estados Unidos, Brasil, Portugal e Austrália.",
       p2: "Desenvolvemos websites sob medida, aplicativos web (PWAs), cardápios digitais, plataformas de agendamento e sistemas de autoatendimento/POS (Easy Kioski) totalmente personalizados. Por criarmos aplicativos próprios em vez de plataformas engessadas, reduzimos ao máximo as taxas de integração de pagamento cobradas pelos concorrentes.",
       button: "CONTINUAR LENDO",
@@ -586,6 +591,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       whatsappBtn: "Tirar dúvidas no WhatsApp",
       whatsappProductPrefix: "Oi Pati! Estava vendo os produtos no site da Easy Byz Creator e quero saber mais sobre o",
       closeBtn: "Fechar",
+      trySimulationBtn: "Testar Simulação do App",
+      simulationModalBadge: "Simulação Interativa",
+      mobileViewLabel: "Celular",
+      tabletViewLabel: "Tablet / Tela Cheia",
+      openExternalTabBtn: "Abrir em nova aba",
     },
     reviews: {
       eyebrow: "O que nossos clientes dizem",
@@ -601,7 +611,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       nextAria: "Próximas avaliações",
     },
     brandPrintPage: {
-      heroTag: "PARCERIA OFICIAL · EASY BYZ CREATOR + GEEPRINT",
+      heroTag: "PARCERIA OFICIAL\nEASY BYZ CREATOR & GEEPRINT",
       heroTitle: "Do Digital ao Físico: Tecnologia e Presença de Marca em Sintonia",
       heroSubtitle: "Unimos nossos aplicativos, websites e o totem Easy Kioski à excelência em impressão, sinalização e gestão de marca da Geeprint (geeprint.com) para entregar uma experiência completa aos nossos clientes.",
       showcaseEyebrow: "Experiência Integrada",
@@ -614,7 +624,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       ],
       showcaseSlotTitle: "Espaço preparado para foto principal",
       showcaseSlotSubtitle: "Totem Easy Kioski personalizado & ambientação comercial",
-      valueSectionTitle: "O que a Geeprint agrega ao seu negócio",
+      valueSectionTitle: "O que a Geeprint agrega\nao seu negócio",
       valueSectionSubtitle: "Impressão, sinalização e direção de marca alinhadas aos sistemas digitais da Easy Byz Creator.",
       valueCards: [
         {
@@ -685,7 +695,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     carousel: [
       {
         id: 1,
-        scriptHeading: "Custom Software Built for Your Business",
+        scriptHeading: "Custom Software Built\nfor Your Business",
         subtitle: "We build bespoke websites, Progressive Web Apps (PWAs), digital menus, and tailored platforms for micro and small businesses.",
         scriptColor: "#ffffff",
         subtitleColor: "#fef3c7",
@@ -707,7 +717,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
       {
         id: 3,
-        scriptHeading: "Built for Street Fairs & Food Trucks",
+        scriptHeading: "Built for Street Fairs\n& Food Trucks",
         subtitle: "Ultra-fast checkout for high-traffic street fairs, farmers' markets, and food trucks that prepare orders on the spot.",
         scriptColor: "#ffffff",
         subtitleColor: "#fef3c7",
@@ -1011,6 +1021,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       whatsappBtn: "Ask on WhatsApp",
       whatsappProductPrefix: "Hi Pati! I was browsing Easy Byz Creator's product catalog and would like to learn more about",
       closeBtn: "Close",
+      trySimulationBtn: "Try App Simulation",
+      simulationModalBadge: "Interactive Demo",
+      mobileViewLabel: "Mobile",
+      tabletViewLabel: "Tablet / Desktop",
+      openExternalTabBtn: "Open in new tab",
     },
     reviews: {
       eyebrow: "What our clients say",
@@ -1026,7 +1041,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       nextAria: "Next reviews",
     },
     brandPrintPage: {
-      heroTag: "OFFICIAL PARTNERSHIP · EASY BYZ CREATOR + GEEPRINT",
+      heroTag: "OFFICIAL PARTNERSHIP\nEASY BYZ CREATOR & GEEPRINT",
       heroTitle: "From Digital to Physical: Technology and Brand Presence in Sync",
       heroSubtitle: "We pair our custom apps, websites, and Easy Kioski POS with Geeprint’s (geeprint.com) excellence in printing, signage, and brand management to deliver a cohesive customer experience.",
       showcaseEyebrow: "Integrated Experience",
@@ -1039,7 +1054,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       ],
       showcaseSlotTitle: "Featured Visual Showcase Slot",
       showcaseSlotSubtitle: "Custom Easy Kioski terminal & branded commercial space",
-      valueSectionTitle: "What Geeprint adds to your business",
+      valueSectionTitle: "What Geeprint adds\nto your business",
       valueSectionSubtitle: "Print craftsmanship, commercial signage, and brand consistency built around Easy Byz Creator software.",
       valueCards: [
         {
@@ -1110,7 +1125,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     carousel: [
       {
         id: 1,
-        scriptHeading: "Software a Medida para Tu Negocio",
+        scriptHeading: "Software a Medida\npara Tu Negocio",
         subtitle: "Desarrollamos sitios web, aplicaciones web (PWAs), menús digitales y plataformas personalizadas para micro y pequeñas empresas.",
         scriptColor: "#ffffff",
         subtitleColor: "#fef3c7",
@@ -1132,7 +1147,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
       {
         id: 3,
-        scriptHeading: "Ideal para Ferias y Food Trucks",
+        scriptHeading: "Ideal para Ferias\ny Food Trucks",
         subtitle: "Atención ultrarrápida en ferias callejeras, eventos y food trucks con alto flujo de clientes y menores tasas de pago.",
         scriptColor: "#ffffff",
         subtitleColor: "#fef3c7",
@@ -1436,6 +1451,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       whatsappBtn: "Consultar por WhatsApp",
       whatsappProductPrefix: "¡Hola Pati! Estaba viendo los productos en el sitio web de Easy Byz Creator y quiero saber más sobre",
       closeBtn: "Cerrar",
+      trySimulationBtn: "Probar Simulación del App",
+      simulationModalBadge: "Simulación Interactiva",
+      mobileViewLabel: "Móvil",
+      tabletViewLabel: "Tablet / Escritorio",
+      openExternalTabBtn: "Abrir en nueva pestaña",
     },
     reviews: {
       eyebrow: "Lo que dicen nuestros clientes",
@@ -1451,7 +1471,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       nextAria: "Siguientes reseñas",
     },
     brandPrintPage: {
-      heroTag: "ALIANZA OFICIAL · EASY BYZ CREATOR + GEEPRINT",
+      heroTag: "ALIANZA OFICIAL\nEASY BYZ CREATOR & GEEPRINT",
       heroTitle: "De lo Digital a lo Físico: Tecnología y Presencia de Marca en Sintonía",
       heroSubtitle: "Unimos nuestras aplicaciones, sitios web y el tótem Easy Kioski con la excelencia en impresión, señalética y gestión de marca de Geeprint (geeprint.com) para ofrecer una experiencia integral.",
       showcaseEyebrow: "Experiencia Integrada",
@@ -1464,7 +1484,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       ],
       showcaseSlotTitle: "Espacio preparado para foto principal",
       showcaseSlotSubtitle: "Tótem Easy Kioski personalizado y ambientación comercial",
-      valueSectionTitle: "Qué aporta Geeprint a tu negocio",
+      valueSectionTitle: "Qué aporta Geeprint\na tu negocio",
       valueSectionSubtitle: "Impresión, señalética comercial y consistencia de marca alineadas con los sistemas de Easy Byz Creator.",
       valueCards: [
         {

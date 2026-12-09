@@ -8,6 +8,7 @@ interface SolutionShowcaseCardProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
   compact?: boolean;
+  fannedMobile?: boolean;
 }
 
 export const SolutionShowcaseCard: React.FC<SolutionShowcaseCardProps> = ({
@@ -15,6 +16,7 @@ export const SolutionShowcaseCard: React.FC<SolutionShowcaseCardProps> = ({
   className = '',
   size = 'md',
   compact = false,
+  fannedMobile = false,
 }) => {
   const { t } = useLanguage();
   const localized = t.produtosPage?.catalog?.[product.id];
@@ -29,16 +31,17 @@ export const SolutionShowcaseCard: React.FC<SolutionShowcaseCardProps> = ({
   };
 
   const getIcon = () => {
+    const iconCls = fannedMobile ? 'w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#de8a27]' : 'w-5 h-5 text-[#de8a27]';
     switch (product.id) {
       case 'websites-pwa':
-        return <Globe className="w-5 h-5 text-[#de8a27]" />;
+        return <Globe className={iconCls} />;
       case 'cardapio-digital':
-        return <Smartphone className="w-5 h-5 text-[#de8a27]" />;
+        return <Smartphone className={iconCls} />;
       case 'agendamento':
-        return <CalendarCheck className="w-5 h-5 text-[#de8a27]" />;
+        return <CalendarCheck className={iconCls} />;
       case 'easy-kioski':
       default:
-        return <MonitorSmartphone className="w-5 h-5 text-[#de8a27]" />;
+        return <MonitorSmartphone className={iconCls} />;
     }
   };
 
@@ -58,28 +61,58 @@ export const SolutionShowcaseCard: React.FC<SolutionShowcaseCardProps> = ({
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-[#1f0f08] via-[#2b150c]/45 to-[#1f0f08]/65" />
 
-      {/* Top Strip: Solution Icon & Delivery Note */}
-      <div className="relative z-10 flex items-center justify-between px-3.5 pt-3.5">
-        <div className="p-2 rounded-xl bg-[#241108]/90 border border-[#de8a27]/40 backdrop-blur-xs shadow-sm">
+      {/* Top Strip: Solution Icon & Centered Delivery Note */}
+      <div
+        className={`relative z-10 flex items-center justify-between gap-2 ${
+          fannedMobile ? 'px-2 pt-2 sm:px-3.5 sm:pt-3.5' : 'px-3.5 pt-3.5'
+        }`}
+      >
+        <div
+          className={`shrink-0 rounded-xl bg-[#241108]/90 border border-[#de8a27]/40 backdrop-blur-xs shadow-sm ${
+            fannedMobile ? 'p-1.5 sm:p-2' : 'p-2'
+          }`}
+        >
           {getIcon()}
         </div>
         {!compact && (
-          <span className="text-[10px] sm:text-xs font-brand font-bold text-amber-200/95 tracking-wide uppercase drop-shadow">
-            {deliveryTag}
-          </span>
+          <div className="flex-1 flex items-center justify-center text-center min-w-0">
+            <span
+              className={`font-brand font-bold text-amber-200/95 tracking-wide uppercase drop-shadow leading-tight text-center ${
+                fannedMobile ? 'text-[7px] sm:text-xs line-clamp-2' : 'text-[10px] sm:text-[11px]'
+              }`}
+            >
+              {deliveryTag}
+            </span>
+          </div>
         )}
       </div>
 
       {/* Bottom Title Block */}
-      <div className="relative z-10 p-3.5 sm:p-4 text-left">
-        <span className="block font-brand font-black text-[11px] sm:text-xs text-[#de8a27] uppercase tracking-wider mb-1">
+      <div
+        className={`relative z-10 text-left ${
+          fannedMobile ? 'p-2 sm:p-4' : 'p-3.5 sm:p-4'
+        }`}
+      >
+        <span
+          className={`block font-brand font-black text-[#de8a27] uppercase tracking-wider mb-0.5 sm:mb-1 leading-tight ${
+            fannedMobile ? 'text-[7px] sm:text-xs line-clamp-1' : 'text-[11px] sm:text-xs'
+          }`}
+        >
           {badgeLabel}
         </span>
-        <h3 className="font-brand font-black text-sm sm:text-base md:text-lg text-white leading-snug line-clamp-2 drop-shadow">
+        <h3
+          className={`font-brand font-black text-white leading-snug line-clamp-2 drop-shadow ${
+            fannedMobile ? 'text-[10px] sm:text-base md:text-lg' : 'text-sm sm:text-base md:text-lg'
+          }`}
+        >
           {productName}
         </h3>
         {!compact && (
-          <p className="mt-1.5 text-[11px] sm:text-xs text-stone-200/90 line-clamp-2 leading-relaxed">
+          <p
+            className={`mt-1 sm:mt-1.5 text-stone-200/90 line-clamp-2 leading-relaxed ${
+              fannedMobile ? 'hidden sm:block text-xs' : 'text-[11px] sm:text-xs'
+            }`}
+          >
             {localized?.subname || product.subname}
           </p>
         )}

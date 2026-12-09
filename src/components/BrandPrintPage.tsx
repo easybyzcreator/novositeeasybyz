@@ -20,16 +20,16 @@ interface BrandPrintPageProps {
   onNavigate: (page: PageView) => void;
 }
 
-// Replace `featuredImageUrl` or any entry in `projectImages` with a hosted photo URL whenever ready.
+// Replace `featuredImageUrl` or any entry in `projects` with another photo URL whenever ready.
 const BRAND_PRINT_IMAGES: {
   featuredImageUrl: string | null;
   projects: Record<string, string | null>;
 } = {
-  featuredImageUrl: null,
+  featuredImageUrl: BRAND_MEDIA.brandPrintShowcase,
   projects: {
-    'totens-pdv': null,
-    'embalagens-papelaria': null,
-    'ambientacao-marca': null,
+    'totens-pdv': BRAND_MEDIA.brandPrintProjectKiosks,
+    'embalagens-papelaria': BRAND_MEDIA.brandPrintProjectPackaging,
+    'ambientacao-marca': BRAND_MEDIA.brandPrintProjectInterior,
   },
 };
 
@@ -69,7 +69,7 @@ export const BrandPrintPage: React.FC<BrandPrintPageProps> = ({ onNavigate }) =>
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/85" />
 
         <div className="relative z-10 w-full max-w-4xl mx-auto px-4 text-center pt-4 sm:pt-6">
-          <span className="inline-block text-[#de8a27] text-xs sm:text-sm font-brand font-black tracking-widest uppercase mb-3 sm:mb-4">
+          <span className="inline-block text-[#de8a27] text-xs sm:text-sm font-brand font-black tracking-widest uppercase mb-3 sm:mb-4 whitespace-pre-line leading-relaxed">
             {bp.heroTag}
           </span>
           <h1 className="font-script text-3xl sm:text-5xl md:text-6xl text-white drop-shadow-lg leading-tight text-balance">
@@ -126,8 +126,12 @@ export const BrandPrintPage: React.FC<BrandPrintPageProps> = ({ onNavigate }) =>
               </ul>
             </div>
 
-            {/* Right Visual Slot (Image or Refined Architectural Placeholder Ready for Photo) */}
-            <div className="lg:col-span-6 min-h-[300px] sm:min-h-[360px] bg-[#241108] relative overflow-hidden flex items-center justify-center p-6 sm:p-10">
+            {/* Right Visual Slot */}
+            <div
+              className={`lg:col-span-6 min-h-[300px] sm:min-h-[360px] bg-[#241108] relative overflow-hidden flex items-center justify-center ${
+                BRAND_PRINT_IMAGES.featuredImageUrl ? '' : 'p-6 sm:p-10'
+              }`}
+            >
               {BRAND_PRINT_IMAGES.featuredImageUrl ? (
                 <img
                   src={BRAND_PRINT_IMAGES.featuredImageUrl}
@@ -166,7 +170,7 @@ export const BrandPrintPage: React.FC<BrandPrintPageProps> = ({ onNavigate }) =>
         {/* 2. SEÇÃO "O QUE A GEEPRINT AGREGA AO SEU NEGÓCIO" */}
         <section className="mb-16 sm:mb-20">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="font-script text-3xl sm:text-5xl text-[#412213] leading-tight">
+            <h2 className="font-script text-[26px] sm:text-4xl md:text-5xl text-[#412213] leading-tight whitespace-pre-line">
               {bp.valueSectionTitle}
             </h2>
             <div className="mt-2.5">
@@ -223,8 +227,12 @@ export const BrandPrintPage: React.FC<BrandPrintPageProps> = ({ onNavigate }) =>
                   key={project.id}
                   className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col"
                 >
-                  {/* Proportional 4:3 Media Frame ready for real photography */}
-                  <div className="aspect-[4/3] w-full bg-[#241108] relative overflow-hidden flex items-center justify-center p-6">
+                  {/* Proportional 4:3 Media Frame */}
+                  <div
+                    className={`aspect-[4/3] w-full bg-[#241108] relative overflow-hidden flex items-center justify-center ${
+                      photoSrc ? '' : 'p-6'
+                    }`}
+                  >
                     {photoSrc ? (
                       <img
                         src={photoSrc}

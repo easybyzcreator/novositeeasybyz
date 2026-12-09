@@ -49,8 +49,8 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
           {/* LEFT COLUMN: Easy Byz Creator Studio Visual */}
           <div className="relative w-full lg:w-[42%] min-h-[380px] lg:min-h-[640px] bg-stone-900 overflow-hidden flex flex-col justify-between p-6 sm:p-8">
             <img
-              src={BRAND_MEDIA.heroCustomSoftware}
-              alt="Easy Byz Creator Studio"
+              src={BRAND_MEDIA.sobreGlobalMap}
+              alt="Conexão Global Easy Byz Creator — EUA, Brasil, Portugal e Austrália"
               referrerPolicy="no-referrer"
               className="absolute inset-0 w-full h-full object-cover object-center"
             />

@@ -52,12 +52,15 @@ export interface PortfolioProductText {
   comparison?: ProductComparison;
   practicalExamplesTitle?: string;
   practicalExamples?: PracticalExample[];
+  externalUrlLabel?: string;
 }
 
 export interface PortfolioProductItem {
   id: string;
   nicheId: PortfolioNicheId;
   imageUrl: string;
+  externalUrl?: string;
+  demoUrl?: string;
   diagnosticSegmentId: '1' | '2' | '3' | '4' | '5' | '6';
   iconKey:
     | 'menu'
@@ -211,7 +214,8 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'easy-menu',
     nicheId: 'gastronomia',
-    imageUrl: BRAND_MEDIA.cardDigitalMenu,
+    imageUrl: BRAND_MEDIA.nicheEasyMenu,
+    demoUrl: 'https://egn-chefgabipaludoasaas.vercel.app/',
     diagnosticSegmentId: '1',
     iconKey: 'menu',
     copy: {
@@ -334,7 +338,8 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'easy-cake-menu',
     nicheId: 'gastronomia',
-    imageUrl: BRAND_MEDIA.heroCustomSoftware,
+    imageUrl: BRAND_MEDIA.nicheEasyCake,
+    demoUrl: 'https://appandreiacakessimulacao.vercel.app/',
     diagnosticSegmentId: '1',
     iconKey: 'cake',
     copy: {
@@ -445,7 +450,8 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'easy-kioski-pos',
     nicheId: 'gastronomia',
-    imageUrl: BRAND_MEDIA.heroEasyKioski,
+    imageUrl: BRAND_MEDIA.nicheEasyKioski,
+    demoUrl: 'https://easykioskiblack.vercel.app/#/order',
     diagnosticSegmentId: '1',
     iconKey: 'kioski',
     copy: {
@@ -517,6 +523,7 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
     id: 'easy-beauty',
     nicheId: 'beleza',
     imageUrl: BRAND_MEDIA.productBeautyStudio,
+    demoUrl: 'https://easybeauty.vercel.app/',
     diagnosticSegmentId: '2',
     iconKey: 'beauty',
     copy: {
@@ -639,7 +646,8 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'easy-barber',
     nicheId: 'beleza',
-    imageUrl: BRAND_MEDIA.productBeautyStudio,
+    imageUrl: BRAND_MEDIA.nicheEasyBarber,
+    demoUrl: 'https://easybarber-phi.vercel.app/',
     diagnosticSegmentId: '2',
     iconKey: 'barber',
     copy: {
@@ -762,7 +770,8 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'easy-nails',
     nicheId: 'beleza',
-    imageUrl: BRAND_MEDIA.productBeautyStudio,
+    imageUrl: BRAND_MEDIA.nicheEasyNails,
+    demoUrl: 'https://easynails.vercel.app/',
     diagnosticSegmentId: '2',
     iconKey: 'nails',
     copy: {
@@ -885,7 +894,8 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'easy-waxing',
     nicheId: 'beleza',
-    imageUrl: BRAND_MEDIA.productBeautyStudio,
+    imageUrl: BRAND_MEDIA.nicheEasyWaxing,
+    demoUrl: 'https://easywaxing.vercel.app/',
     diagnosticSegmentId: '2',
     iconKey: 'waxing',
     copy: {
@@ -998,7 +1008,8 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'easy-booking',
     nicheId: 'turismo',
-    imageUrl: BRAND_MEDIA.productTravelHospitality,
+    imageUrl: BRAND_MEDIA.nicheEasyBooking,
+    demoUrl: 'https://easybooking-five.vercel.app/',
     diagnosticSegmentId: '4',
     iconKey: 'booking',
     copy: {
@@ -1137,6 +1148,7 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
     id: 'easy-travel-guide',
     nicheId: 'turismo',
     imageUrl: BRAND_MEDIA.productTravelHospitality,
+    demoUrl: 'https://easytravelguide.vercel.app/',
     diagnosticSegmentId: '3',
     iconKey: 'travel',
     copy: {
@@ -1464,6 +1476,7 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
     id: 'mapa-acolhimento',
     nicheId: 'neurodiversidade',
     imageUrl: BRAND_MEDIA.productNeuroCare,
+    externalUrl: 'https://mapadoacolhimento-fabrinefernandes.vercel.app/',
     diagnosticSegmentId: '5',
     iconKey: 'mapa',
     copy: {
@@ -1482,6 +1495,7 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
           'Construído com base humana e psicoeducacional para inclusão real',
         ],
         idealFor: 'Neuropsicopedagogos, clínicas terapêuticas, escolas, odontopediatria e espaços inclusivos.',
+        externalUrlLabel: 'Saiba mais sobre o MAPA',
       },
       EN: {
         name: 'M.A.P.A do Acolhimento',
@@ -1498,6 +1512,7 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
           'Grounded in human-centered care for genuine neuro-inclusive experiences',
         ],
         idealFor: 'Therapists, clinics, schools, pediatric practices, and inclusive venues.',
+        externalUrlLabel: 'Learn more about MAPA',
       },
       ES: {
         name: 'M.A.P.A do Acolhimento',
@@ -1514,13 +1529,14 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
           'Diseñado con sensibilidad psicoeducativa para una inclusión auténtica',
         ],
         idealFor: 'Clínicas, psicopedagogos, escuelas y espacios inclusivos.',
+        externalUrlLabel: 'Saber más sobre MAPA',
       },
     },
   },
   {
     id: 'easy-routine',
     nicheId: 'neurodiversidade',
-    imageUrl: BRAND_MEDIA.productNeuroCare,
+    imageUrl: BRAND_MEDIA.nicheEasyRoutine,
     diagnosticSegmentId: '5',
     iconKey: 'routine',
     copy: {
@@ -1579,7 +1595,7 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'apps-personalizados',
     nicheId: 'sob-medida',
-    imageUrl: BRAND_MEDIA.heroCustomSoftware,
+    imageUrl: BRAND_MEDIA.nicheAppsCustom,
     diagnosticSegmentId: '6',
     iconKey: 'apps',
     copy: {
@@ -1636,7 +1652,7 @@ export const PORTFOLIO_PRODUCTS: PortfolioProductItem[] = [
   {
     id: 'websites-institucionais',
     nicheId: 'sob-medida',
-    imageUrl: BRAND_MEDIA.heroGlobalBusiness,
+    imageUrl: BRAND_MEDIA.nicheWebsitesStudio,
     diagnosticSegmentId: '6',
     iconKey: 'websites',
     copy: {
